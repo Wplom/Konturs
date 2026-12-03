@@ -1,0 +1,46 @@
+.map-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 4rem);
+}
+
+.map-preview {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 20rem;
+  margin: 0;
+  padding: 1.25rem;
+  border: 1px solid #cfdecf;
+  border-radius: 1.25rem;
+  background-color: #e8f1e7;
+  background-image:
+    linear-gradient(#d8e6d9 1px, transparent 1px),
+    linear-gradient(90deg, #d8e6d9 1px, transparent 1px);
+  background-size: 2rem 2rem;
+}
+
+.map-preview img {
+  width: 100%;
+}
+
+.map-preview figcaption {
+  justify-self: end;
+  padding: 0.35rem 0.65rem;
+  border-radius: 0.4rem;
+  background: #f7fbf6;
+  color: var(--green);
+  font-size: 0.875rem;
+}
+
+@media (max-width: 55rem) {
+  .map-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .map-preview {
+    min-height: 0;
+  }
+}

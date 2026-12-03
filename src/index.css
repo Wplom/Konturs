@@ -1,0 +1,172 @@
+:root {
+  font-family: system-ui, "Segoe UI", sans-serif;
+  color: #14281e;
+  background: #f7f8f4;
+
+  --green: #205b3e;
+  --muted: #53655a;
+  --border: #dbe4d8;
+  --white: #fff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+a {
+  color: var(--green);
+  text-underline-offset: 0.2em;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 4px;
+}
+
+h1,
+h2 {
+  line-height: 1.15;
+}
+
+p,
+li {
+  line-height: 1.6;
+}
+
+.site-width {
+  width: min(calc(100% - 3.5rem), 75rem);
+  margin-inline: auto;
+}
+
+.site-main {
+  flex: 1;
+  padding-block: 3rem 4rem;
+}
+
+.site-header,
+.site-footer {
+  background: var(--white);
+}
+
+.site-header {
+  border-bottom: 1px solid var(--border);
+}
+
+.site-footer {
+  border-top: 1px solid var(--border);
+}
+
+.header-content,
+.footer-content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  min-height: 4.5rem;
+  padding-block: 0.75rem;
+}
+
+.footer-content {
+  color: var(--muted);
+}
+
+.brand {
+  color: inherit;
+  font-size: 1.3rem;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.site-nav,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.site-nav a {
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  text-decoration: none;
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+  background: #e9f2e8;
+}
+
+.hero h1 {
+  max-width: 14ch;
+  margin: 0;
+  font-size: clamp(2.6rem, 6vw, 5rem);
+  letter-spacing: -0.06em;
+}
+
+.hero h1 span {
+  color: var(--green);
+}
+
+.hero p {
+  max-width: 38ch;
+  margin-block: 1rem 1.5rem;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--green);
+  border-radius: 0.6rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.button-primary {
+  color: var(--white);
+  background: var(--green);
+}
+
+.button-primary:hover {
+  background: #194831;
+}
+
+.button-secondary {
+  background: var(--white);
+}
+
+.button-secondary:hover {
+  background: #e9f2e8;
+}
+
+@media (max-width: 38rem) {
+  .site-width {
+    width: calc(100% - 2rem);
+  }
+
+  .site-main {
+    padding-block: 2rem 3rem;
+  }
+}

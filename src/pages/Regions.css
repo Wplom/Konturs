@@ -1,0 +1,127 @@
+.regions-title {
+  margin: 0 0 1.25rem;
+  font-size: clamp(2.1rem, 5vw, 3.75rem);
+  letter-spacing: -0.045em;
+}
+
+.region-search {
+  display: grid;
+  gap: 0.45rem;
+  max-width: 28rem;
+  margin-bottom: 1.25rem;
+}
+
+.region-search label {
+  font-weight: 650;
+}
+
+.region-search input {
+  min-width: 0;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid #bdcec0;
+  border-radius: 0.5rem;
+  background: var(--white);
+  color: inherit;
+}
+
+.region-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.region-card,
+.region-panel,
+.region-notice {
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 0.85rem;
+  background: var(--white);
+}
+
+.region-card {
+  display: block;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+.region-card:hover {
+  border-color: #83a891;
+  background: #f3f9f2;
+}
+
+.region-card-flag {
+  width: 5rem;
+  height: 3.125rem;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.region-card h2 {
+  margin: 0.75rem 0 0;
+  font-size: 1.2rem;
+}
+
+.region-card p {
+  margin: 0.35rem 0 0;
+  color: var(--muted);
+}
+
+.region-back {
+  display: inline-block;
+  margin-bottom: 1rem;
+}
+
+.region-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 1rem;
+}
+
+.region-panel figure,
+.region-panel dl,
+.region-panel h2 {
+  margin: 0;
+}
+
+.region-panel figure + dl {
+  margin-top: 1rem;
+}
+
+.region-panel figcaption {
+  margin-top: 0.65rem;
+}
+
+.region-panel dt {
+  font-weight: 650;
+}
+
+.region-panel dd {
+  margin: 0.25rem 0 0;
+}
+
+.region-panel p {
+  margin: 0.75rem 0;
+}
+
+.region-association {
+  background: #eaf3e8;
+}
+
+@media (max-width: 55rem) {
+  .region-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 38rem) {
+  .region-grid,
+  .region-details {
+    grid-template-columns: 1fr;
+  }
+}

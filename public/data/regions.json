@@ -1,0 +1,47 @@
+[
+  {
+    "id": "tatarstan",
+    "name": "Республика Татарстан",
+    "capital": "Казань",
+    "flag": "flags/tatarstan.svg",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Tatarstan.svg",
+    "association": "Представь Казанский кремль. Его название подсказывает, как называется административный центр Татарстана — Казань.",
+    "associationSource": "https://whc.unesco.org/en/list/980/"
+  },
+  {
+    "id": "karelia",
+    "name": "Республика Карелия",
+    "capital": "Петрозаводск",
+    "flag": "flags/karelia.svg",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Karelia.svg",
+    "association": "Представь деревянные церкви Кижского погоста на острове в Онежском озере. Свяжи этот образ с Карелией и озёрным северо-западом.",
+    "associationSource": "https://whc.unesco.org/en/list/544/"
+  },
+  {
+    "id": "kaliningrad",
+    "name": "Калининградская область",
+    "capital": "Калининград",
+    "flag": "flags/kaliningrad.svg",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Kaliningrad_Oblast.svg",
+    "association": "Представь Куршскую косу — длинную полоску песка между Балтийским морем и заливом. Это ориентир для Калининградской области на карте.",
+    "associationSource": "https://whc.unesco.org/en/list/994/"
+  },
+  {
+    "id": "buryatia",
+    "name": "Республика Бурятия",
+    "capital": "Улан-Удэ",
+    "flag": "flags/buryatia.svg",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Buryatia.svg",
+    "association": "Вспомни Баргузинский заповедник на северо-восточном берегу Байкала. Этот берег поможет найти Бурятию на карте.",
+    "associationSource": "https://barguzinsky.ru/contacts/"
+  },
+  {
+    "id": "kamchatka",
+    "name": "Камчатский край",
+    "capital": "Петропавловск-Камчатский",
+    "flag": "flags/kamchatka.svg",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Kamchatka_Krai.svg",
+    "association": "Представь действующие вулканы на вытянутом полуострове. Этот образ поможет вспомнить, где искать Камчатку на Дальнем Востоке.",
+    "associationSource": "https://whc.unesco.org/en/list/765/"
+  }
+]
