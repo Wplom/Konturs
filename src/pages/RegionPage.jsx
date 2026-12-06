@@ -1,68 +1,80 @@
 import { Link, useParams } from 'react-router-dom'
+import regionAssociations from '../data/region-associations.json'
 import { useRegions } from '../hooks/useRegions.js'
 import NotFoundPage from './NotFoundPage.jsx'
-import './Regions.css'
+import './RegionPage.css'
 
 export default function RegionPage() {
   const { regionId } = useParams()
-  const { regions, status } = useRegions()
+  const { regions, status, retry } = useRegions()
+
+  if (status === 'loading') {
+    return <p className="region-notice" role="status">Загружаем регионы…</p>
+  }
+
+  if (status === 'error') {
+    return (
+      <div className="region-notice">
+        <p role="alert">Не удалось загрузить список регионов.</p>
+        <button className="button button-secondary" type="button" onClick={retry}>
+          Повторить загрузку
+        </button>
+      </div>
+    )
+  }
+
   const region = regions.find((item) => item.id === regionId)
 
-  if (status === 'ready' && !region) {
-    return <NotFoundPage />
-  }
+  if (!region) return <NotFoundPage />
+
+  const associations = regionAssociations[region.id]
 
   return (
     <article>
-      <Link className="region-back" to="/regions">В каталог</Link>
+      <Link className="text-link" to="/regions">В каталог</Link>
 
-      {status === 'loading' && (
-        <p className="region-notice" role="status">
-          Загружаем данные региона…
-        </p>
-      )}
+      <div className="page-heading">
+        <h1>{region.name}</h1>
+      </div>
 
-      {status === 'error' && (
-        <p className="region-notice" role="alert">
-          Не удалось загрузить данные региона.
-        </p>
-      )}
-
-      {region && (
-        <>
-          <h1 className="regions-title">{region.name}</h1>
-          
-
-          <div className="region-details">
-            <section className="region-panel">
-              {region.flag && (
-                <figure>
-                  <img
-                    src={import.meta.env.BASE_URL + region.flag}
-                    alt={`Флаг региона «${region.name}»`}
-                    width={240}
-                  />
-                  {region.flagSource && (
-                    <figcaption>
-                      <a href={region.flagSource}>Источник изображения</a>
-                    </figcaption>
-                  )}
-                </figure>
+      <section>
+        {region.flag && (
+          <>
+            <h2>Флаг</h2>
+            <figure>
+              <img
+                src={import.meta.env.BASE_URL + region.flag}
+                alt={`Флаг региона «${region.name}»`}
+                width={240}
+              />
+              {region.flagSource && (
+                <figcaption>
+                  <a href={region.flagSource}>Источник изображения</a>
+                </figcaption>
               )}
+            </figure>
+          </>
+        )}
 
-              <dl>
-                <dt>Административный центр</dt>
-                <dd>{region.capital}</dd>
-              </dl>
-            </section>
+        <dl className="region-detail-capital">
+          <dt>Административный центр</dt>
+          <dd>— {region.capital}</dd>
+        </dl>
+      </section>
 
-            <section className="region-panel region-association">
-              <h2>Ассоциация</h2>
-              <p>{region.association}</p>
-              <a href={region.associationSource}>Источник факта</a>
-            </section>
-          </div>
-        </>
+      {associations && (
+        <section className="region-detail-associations">
+          <h2>Ассоциации</h2>
+
+          <h3>Контур</h3>
+          <p>{associations.name}</p>
+
+          <h3>Флаг</h3>
+          <p>{associations.flag}</p>
+
+          <h3>Административный центр</h3>
+          <p>{associations.capital}</p>
+        </section>
       )}
     </article>
   )

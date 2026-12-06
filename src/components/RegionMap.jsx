@@ -3,16 +3,19 @@ import trainingMap from '../data/training-map.json'
 import './MapPreview.css'
 import './RegionMap.css'
 
-export default function RegionMap({ regions, selectedId, solved, onSelect }) {
+const { width, height, shapes } = trainingMap
+const borders = shapes.map((shape) => shape.path).join(' ')
+const markerRegionIds = new Set(['sevastopol', 'ru-mow', 'ru-spe'])
+
+export default function RegionMap({ regions, selectedId, hintRegionId, solved, onSelect }) {
   const [zoom, setZoom] = useState(1)
   const viewportRef = useRef(null)
   const centerRef = useRef(null)
   const dragRef = useRef(null)
 
-  const { width, height, shapes } = trainingMap
-  const activeShapes = shapes.filter((shape) =>
-    regions.some((region) => region.id === shape.id),
-  )
+  const regionsById = new Map(regions.map((region) => [region.id, region]))
+  const activeShapes = shapes.filter((shape) => regionsById.has(shape.id))
+  const markerShapes = activeShapes.filter((shape) => markerRegionIds.has(shape.id))
 
   useLayoutEffect(() => {
     const viewport = viewportRef.current
@@ -20,12 +23,21 @@ export default function RegionMap({ regions, selectedId, solved, onSelect }) {
 
     if (!center) return
 
-    viewport.scrollLeft =
-      center.x * viewport.scrollWidth - viewport.clientWidth / 2
-    viewport.scrollTop =
-      center.y * viewport.scrollHeight - viewport.clientHeight / 2
+    viewport.scrollLeft = center.x * viewport.scrollWidth - viewport.clientWidth / 2
+    viewport.scrollTop = center.y * viewport.scrollHeight - viewport.clientHeight / 2
     centerRef.current = null
   }, [zoom])
+
+  useLayoutEffect(() => {
+    if (!hintRegionId) return
+
+    const shape = shapes.find((item) => item.id === hintRegionId)
+    if (!shape) return
+
+    const viewport = viewportRef.current
+    viewport.scrollLeft = shape.x / width * viewport.scrollWidth - viewport.clientWidth / 2
+    viewport.scrollTop = shape.y / height * viewport.scrollHeight - viewport.clientHeight / 2
+  }, [hintRegionId])
 
   function changeZoom(nextZoom) {
     const viewport = viewportRef.current
@@ -78,18 +90,27 @@ export default function RegionMap({ regions, selectedId, solved, onSelect }) {
     }
   }
 
+  function selectByKey(event, id) {
+    if (event.key !== 'Enter' && event.key !== ' ') return
+
+    event.preventDefault()
+    if (!event.repeat && !solved) onSelect(id)
+  }
+
   function resultFor(id) {
-    if (id !== selectedId) return undefined
-    return solved ? 'correct' : 'wrong'
+    if (id === selectedId) return solved ? 'correct' : 'wrong'
+    if (id === hintRegionId) return 'hint'
+    return undefined
   }
 
   return (
     <figure className="map-preview">
       <div className="training-map-body">
-        <div className="training-map-toolbar" aria-label="Масштаб карты">
+        <div className="training-map-toolbar" role="group" aria-label="Масштаб карты">
           <button
             className="button button-secondary"
             type="button"
+            aria-label="Уменьшить карту"
             disabled={zoom === 1}
             onClick={() => changeZoom(zoom - 0.5)}
           >
@@ -97,12 +118,12 @@ export default function RegionMap({ regions, selectedId, solved, onSelect }) {
           </button>
 
           <output>{zoom * 100}%</output>
-          
 
           <button
             className="button button-secondary"
             type="button"
-            disabled={zoom === 3}
+            aria-label="Увеличить карту"
+            disabled={zoom === 6}
             onClick={() => changeZoom(zoom + 0.5)}
           >
             +
@@ -122,6 +143,8 @@ export default function RegionMap({ regions, selectedId, solved, onSelect }) {
           ref={viewportRef}
           className="training-map-viewport"
           data-zoomed={zoom > 1}
+          role="region"
+          aria-label="Игровая карта"
           tabIndex={0}
           onPointerDown={startDrag}
           onPointerMove={moveDrag}
@@ -133,29 +156,59 @@ export default function RegionMap({ regions, selectedId, solved, onSelect }) {
               viewBox={`0 0 ${width} ${height}`}
               width={width}
               height={height}
-              aria-hidden="true"
+              role="group"
+              aria-label="Контуры регионов"
             >
-              
               <image
                 href={import.meta.env.BASE_URL + 'maps/russia.svg'}
                 width={width}
                 height={height}
+                aria-hidden="true"
               />
 
-              {activeShapes.map((shape) => (
-                <path
-                  key={shape.id}
-                  className="training-map-shape"
-                  d={shape.path}
-                  fillRule="evenodd"
-                  data-result={resultFor(shape.id)}
-                  onClick={() => onSelect(shape.id)}
-                />
-              ))}
+              <path
+                d={borders}
+                fill="none"
+                stroke="#698c70"
+                strokeWidth={0.75}
+                vectorEffect="non-scaling-stroke"
+                pointerEvents="none"
+                aria-hidden="true"
+              />
+
+              {activeShapes.map((shape) => {
+                const hasMarker = markerRegionIds.has(shape.id)
+                const region = regionsById.get(shape.id)
+
+                return (
+                  <path
+                    key={shape.id}
+                    className="training-map-shape"
+                    d={shape.path}
+                    fillRule="evenodd"
+                    data-result={resultFor(shape.id)}
+                    aria-hidden={hasMarker}
+                    role={hasMarker ? undefined : 'button'}
+                    tabIndex={hasMarker ? undefined : 0}
+                    aria-label={hasMarker ? undefined : `Выбрать регион: ${region.name}`}
+                    aria-disabled={hasMarker ? undefined : solved}
+                    onClick={() => onSelect(shape.id)}
+                    onKeyDown={(event) => selectByKey(event, shape.id)}
+                  />
+                )
+              })}
+
+              <image
+                href={import.meta.env.BASE_URL + 'maps/water.svg'}
+                width={width}
+                height={height}
+                pointerEvents="none"
+                aria-hidden="true"
+              />
             </svg>
 
-            {activeShapes.map((shape) => {
-              const region = regions.find((item) => item.id === shape.id)
+            {markerShapes.map((shape) => {
+              const region = regionsById.get(shape.id)
 
               return (
                 <button
@@ -177,7 +230,9 @@ export default function RegionMap({ regions, selectedId, solved, onSelect }) {
         </div>
       </div>
 
-      <figcaption>Учебная карта · Natural Earth</figcaption>
+      <figcaption>
+        {shapes.length} контуров · В раунде {activeShapes.length} · Natural Earth
+      </figcaption>
     </figure>
   )
 }

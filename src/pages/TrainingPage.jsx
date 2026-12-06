@@ -1,10 +1,12 @@
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import RegionMap from '../components/RegionMap.jsx'
+import regionAssociations from '../data/region-associations.json'
 import trainingMap from '../data/training-map.json'
 import { useRegions } from '../hooks/useRegions.js'
 
 const modes = ['name', 'flag', 'capital']
+const attemptsBeforeHint = 3
 const mappedRegionIds = new Set(trainingMap.shapes.map((shape) => shape.id))
 
 function shuffleRegions(regions) {
@@ -37,11 +39,11 @@ export default function TrainingPage() {
       {!isKnownMode && <p>Такой режим не найден.</p>}
 
       {isKnownMode && status === 'loading' && (
-        <p >Загружаем регионы…</p>
+        <p role="status">Загружаем регионы…</p>
       )}
 
       {isKnownMode && status === 'error' && (
-        <p>Не удалось загрузить список регионов.</p>
+        <p role="alert">Не удалось загрузить список регионов.</p>
       )}
 
       {isKnownMode && status === 'ready' && roundRegions.length === 0 && (
@@ -63,16 +65,28 @@ function TrainingRound({ mode, regions }) {
   const [questionIndex, setQuestionIndex] = useState(0)
   const [selectedId, setSelectedId] = useState(null)
   const [firstTryCount, setFirstTryCount] = useState(0)
+  const [hintsEnabled, setHintsEnabled] = useState(true)
+  const [wrongAttempts, setWrongAttempts] = useState(0)
+  const [hintShown, setHintShown] = useState(false)
+  const [hintedCount, setHintedCount] = useState(0)
 
   const region = questions[questionIndex]
+  const association = regionAssociations[region.id]?.[mode]
   const solved = selectedId === region.id
   const isLastQuestion = questionIndex === questions.length - 1
+  const roundStarted = questionIndex > 0 || selectedId !== null
+  const canShowHint = hintsEnabled && wrongAttempts >= attemptsBeforeHint && !hintShown && !solved
+  const hintRegionId = hintShown && !solved ? region.id : null
 
   function selectRegion(id) {
     if (solved) return
 
-    if (selectedId === null && id === region.id) {
+    if (id !== region.id) {
+      setWrongAttempts((count) => count + 1)
+    } else if (wrongAttempts === 0) {
       setFirstTryCount((count) => count + 1)
+    } else if (hintShown) {
+      setHintedCount((count) => count + 1)
     }
 
     setSelectedId(id)
@@ -81,35 +95,55 @@ function TrainingRound({ mode, regions }) {
   function nextQuestion() {
     if (isLastQuestion) {
       navigate('/results', {
-        state: { firstTryCount, total: questions.length, mode },
+        state: { firstTryCount, hintedCount, total: questions.length, mode },
       })
       return
     }
 
     setQuestionIndex((index) => index + 1)
     setSelectedId(null)
+    setWrongAttempts(0)
+    setHintShown(false)
   }
 
   return (
     <div className="map-layout">
-      <div className="training-question">
+      <div className="training-question" data-mode={mode}>
+        <label className="training-hint-setting">
+          <input
+            type="checkbox"
+            checked={hintsEnabled}
+            disabled={roundStarted}
+            onChange={(event) => setHintsEnabled(event.target.checked)}
+          />
+          Подсказки в этом раунде
+        </label>
+
         <p className="training-progress">
           Вопрос {questionIndex + 1} из {questions.length}
         </p>
 
         <Question mode={mode} region={region} />
 
-        <p >
+        <p role="status">
           {selectedId === null && 'Выбери регион на карте.'}
           {selectedId !== null && !solved && 'Неверно. Попробуй ещё раз.'}
+          {hintRegionId && ` Жёлтым подсвечен регион «${region.name}».`}
           {solved && `Верно! ${region.name}.`}
         </p>
 
+        {canShowHint && (
+          <button
+            className="button button-secondary"
+            type="button"
+            onClick={() => setHintShown(true)}
+          >
+            Показать регион
+          </button>
+        )}
+
         {solved && (
           <>
-            <h2>Ассоциация</h2>
-            <p>{region.association}</p>
-
             <button
               className="button button-primary"
               type="button"
@@ -117,6 +151,13 @@ function TrainingRound({ mode, regions }) {
             >
               {isLastQuestion ? 'Посмотреть результат' : 'Следующий вопрос'}
             </button>
+
+            {association && (
+              <>
+                <h2>Ассоциация</h2>
+                <p>{association}</p>
+              </>
+            )}
           </>
         )}
       </div>
@@ -124,6 +165,7 @@ function TrainingRound({ mode, regions }) {
       <RegionMap
         regions={regions}
         selectedId={selectedId}
+        hintRegionId={hintRegionId}
         solved={solved}
         onSelect={selectRegion}
       />

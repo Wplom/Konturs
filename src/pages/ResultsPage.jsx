@@ -11,6 +11,7 @@ export default function ResultsPage() {
         <>
           <p>Пройдено вопросов: {state.total}.</p>
           <p>Верных ответов с первой попытки: {state.firstTryCount}.</p>
+          <p>Ответов с подсветкой: {state.hintedCount ?? 0}.</p>
         </>
       ) : (
         <p>Пока нет завершённых раундов.</p>

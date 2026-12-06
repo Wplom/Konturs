@@ -5,9 +5,110 @@
   background: var(--white);
 }
 
+.training-question[data-mode="flag"] {
+  background: #eceff1;
+}
+
+.training-question[data-mode="flag"] img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #b5bfc4;
+}
+
+.training-hint-setting {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
 .training-progress {
   margin-top: 0;
   color: var(--muted);
+}
+
+.training-map-stage {
+  position: relative;
+}
+
+.training-map-stage svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.training-map-shape {
+  cursor: pointer;
+  fill: #e6f2df;
+  stroke: var(--green);
+  stroke-width: 1.25;
+  vector-effect: non-scaling-stroke;
+}
+
+.training-map-shape:hover {
+  fill: #bddbb6;
+}
+
+.training-map-shape:focus {
+  outline: none;
+}
+
+.training-map-shape:focus-visible {
+  stroke-width: 3;
+}
+
+.training-map-point {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 1.65rem;
+  height: 1.65rem;
+  padding: 0;
+  transform: translate(-50%, -50%);
+  border: 2px solid var(--green);
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--green);
+  cursor: pointer;
+}
+
+.training-map-point::before {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: currentColor;
+  content: "";
+}
+
+.training-map-shape[data-result="correct"] {
+  fill: #91ce88;
+}
+
+.training-map-point[data-result="correct"] {
+  background: #91ce88;
+}
+
+.training-map-shape[data-result="wrong"] {
+  fill: #ffc4bd;
+  stroke: #a12e26;
+}
+
+.training-map-point[data-result="wrong"] {
+  border-color: #a12e26;
+  background: #ffc4bd;
+  color: #a12e26;
+}
+
+.training-map-shape[data-result="hint"] {
+  fill: #ffe486;
+  stroke: #8e620c;
+}
+
+.training-map-point[data-result="hint"] {
+  background: #ffe486;
+  border-color: #8e620c;
+  color: #8e620c;
 }
 
 .training-map-body {
@@ -53,66 +154,3 @@
   cursor: grabbing;
 }
 
-.training-map-stage {
-  position: relative;
-}
-
-.training-map-stage svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.training-map-shape {
-  cursor: pointer;
-  fill: #e6f2df;
-  stroke: var(--green);
-  stroke-width: 1.25;
-  vector-effect: non-scaling-stroke;
-}
-
-.training-map-shape:hover {
-  fill: #bddbb6;
-}
-
-.training-map-point {
-  position: absolute;
-  display: grid;
-  place-items: center;
-  width: 1.65rem;
-  height: 1.65rem;
-  padding: 0;
-  transform: translate(-50%, -50%);
-  border: 2px solid var(--green);
-  border-radius: 50%;
-  background: var(--white);
-  color: var(--green);
-  cursor: pointer;
-}
-
-.training-map-point::before {
-  width: 0.4rem;
-  height: 0.4rem;
-  border-radius: 50%;
-  background: currentColor;
-  content: "";
-}
-
-.training-map-shape[data-result="correct"] {
-  fill: #91ce88;
-}
-
-.training-map-point[data-result="correct"] {
-  background: #91ce88;
-}
-
-.training-map-shape[data-result="wrong"] {
-  fill: #ffc4bd;
-  stroke: #a12e26;
-}
-
-.training-map-point[data-result="wrong"] {
-  border-color: #a12e26;
-  background: #ffc4bd;
-  color: #a12e26;
-}

@@ -1,47 +1,597 @@
 [
   {
-    "id": "tatarstan",
-    "name": "Республика Татарстан",
-    "capital": "Казань",
-    "flag": "flags/tatarstan.svg",
-    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Tatarstan.svg",
-    "association": "Представь Казанский кремль. Его название подсказывает, как называется административный центр Татарстана — Казань.",
-    "associationSource": "https://whc.unesco.org/en/list/980/"
+    "id": "ru-alt",
+    "name": "Алтайский край",
+    "capital": "Барнаул",
+    "flag": "flags/ru-alt.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Altai_Krai.svg"
   },
   {
-    "id": "karelia",
-    "name": "Республика Карелия",
-    "capital": "Петрозаводск",
-    "flag": "flags/karelia.svg",
-    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Karelia.svg",
-    "association": "Представь деревянные церкви Кижского погоста на острове в Онежском озере. Свяжи этот образ с Карелией и озёрным северо-западом.",
-    "associationSource": "https://whc.unesco.org/en/list/544/"
+    "id": "ru-amu",
+    "name": "Амурская область",
+    "capital": "Благовещенск",
+    "flag": "flags/ru-amu.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Amur_Oblast.svg"
+  },
+  {
+    "id": "ru-ark",
+    "name": "Архангельская область",
+    "capital": "Архангельск",
+    "flag": "flags/ru-ark.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Arkhangelsk_Oblast.svg"
+  },
+  {
+    "id": "ru-ast",
+    "name": "Астраханская область",
+    "capital": "Астрахань",
+    "flag": "flags/ru-ast.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Astrakhan_Oblast.svg"
+  },
+  {
+    "id": "ru-bel",
+    "name": "Белгородская область",
+    "capital": "Белгород",
+    "flag": "flags/ru-bel.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Belgorod_Oblast.svg"
+  },
+  {
+    "id": "ru-bry",
+    "name": "Брянская область",
+    "capital": "Брянск",
+    "flag": "flags/ru-bry.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Bryansk_Oblast.svg"
+  },
+  {
+    "id": "ru-vla",
+    "name": "Владимирская область",
+    "capital": "Владимир",
+    "flag": "flags/ru-vla.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Vladimir_Oblast.svg"
+  },
+  {
+    "id": "ru-vgg",
+    "name": "Волгоградская область",
+    "capital": "Волгоград",
+    "flag": "flags/ru-vgg.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Volgograd_Oblast.svg"
+  },
+  {
+    "id": "ru-vlg",
+    "name": "Вологодская область",
+    "capital": "Вологда",
+    "flag": "flags/ru-vlg.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Vologda_oblast.svg"
+  },
+  {
+    "id": "ru-vor",
+    "name": "Воронежская область",
+    "capital": "Воронеж",
+    "flag": "flags/ru-vor.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Voronezh_Oblast.svg"
+  },
+  {
+    "id": "ru-yev",
+    "name": "Еврейская автономная область",
+    "capital": "Биробиджан",
+    "flag": "flags/ru-yev.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Jewish_Autonomous_Oblast.svg"
+  },
+  {
+    "id": "ru-zab",
+    "name": "Забайкальский край",
+    "capital": "Чита",
+    "flag": "flags/ru-zab.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Zabaykalsky_Krai.svg"
+  },
+  {
+    "id": "ru-iva",
+    "name": "Ивановская область",
+    "capital": "Иваново",
+    "flag": "flags/ru-iva.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Ivanovo_Oblast.svg"
+  },
+  {
+    "id": "ru-irk",
+    "name": "Иркутская область",
+    "capital": "Иркутск",
+    "flag": "flags/ru-irk.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Irkutsk_Oblast.svg"
+  },
+  {
+    "id": "ru-kb",
+    "name": "Кабардино-Балкарская Республика",
+    "capital": "Нальчик",
+    "flag": "flags/ru-kb.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Kabardino-Balkaria.svg"
   },
   {
     "id": "kaliningrad",
     "name": "Калининградская область",
     "capital": "Калининград",
     "flag": "flags/kaliningrad.svg",
-    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Kaliningrad_Oblast.svg",
-    "association": "Представь Куршскую косу — длинную полоску песка между Балтийским морем и заливом. Это ориентир для Калининградской области на карте.",
-    "associationSource": "https://whc.unesco.org/en/list/994/"
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Kaliningrad_Oblast.svg"
   },
   {
-    "id": "buryatia",
-    "name": "Республика Бурятия",
-    "capital": "Улан-Удэ",
-    "flag": "flags/buryatia.svg",
-    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Buryatia.svg",
-    "association": "Вспомни Баргузинский заповедник на северо-восточном берегу Байкала. Этот берег поможет найти Бурятию на карте.",
-    "associationSource": "https://barguzinsky.ru/contacts/"
+    "id": "ru-klu",
+    "name": "Калужская область",
+    "capital": "Калуга",
+    "flag": "flags/ru-klu.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Kaluga_Oblast.svg"
   },
   {
     "id": "kamchatka",
     "name": "Камчатский край",
     "capital": "Петропавловск-Камчатский",
     "flag": "flags/kamchatka.svg",
-    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Kamchatka_Krai.svg",
-    "association": "Представь действующие вулканы на вытянутом полуострове. Этот образ поможет вспомнить, где искать Камчатку на Дальнем Востоке.",
-    "associationSource": "https://whc.unesco.org/en/list/765/"
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Kamchatka_Krai.svg"
+  },
+  {
+    "id": "ru-kc",
+    "name": "Карачаево-Черкесская Республика",
+    "capital": "Черкесск",
+    "flag": "flags/ru-kc.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Karachay-Cherkessia.svg"
+  },
+  {
+    "id": "ru-kem",
+    "name": "Кемеровская область — Кузбасс",
+    "capital": "Кемерово",
+    "flag": "flags/ru-kem.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Kemerovo_Oblast.svg"
+  },
+  {
+    "id": "ru-kir",
+    "name": "Кировская область",
+    "capital": "Киров",
+    "flag": "flags/ru-kir.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Kirov_Oblast.svg"
+  },
+  {
+    "id": "ru-kos",
+    "name": "Костромская область",
+    "capital": "Кострома",
+    "flag": "flags/ru-kos.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Kostroma_Oblast.svg"
+  },
+  {
+    "id": "ru-kda",
+    "name": "Краснодарский край",
+    "capital": "Краснодар",
+    "flag": "flags/ru-kda.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Krasnodar_Krai.svg"
+  },
+  {
+    "id": "ru-kya",
+    "name": "Красноярский край",
+    "capital": "Красноярск",
+    "flag": "flags/ru-kya.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Krasnoyarsk_Krai.svg"
+  },
+  {
+    "id": "ru-kgn",
+    "name": "Курганская область",
+    "capital": "Курган",
+    "flag": "flags/ru-kgn.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Kurgan_Oblast.svg"
+  },
+  {
+    "id": "ru-krs",
+    "name": "Курская область",
+    "capital": "Курск",
+    "flag": "flags/ru-krs.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Kursk_Oblast.svg"
+  },
+  {
+    "id": "ru-len",
+    "name": "Ленинградская область",
+    "capital": "Гатчина",
+    "flag": "flags/ru-len.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Leningrad_Oblast.svg"
+  },
+  {
+    "id": "ru-lip",
+    "name": "Липецкая область",
+    "capital": "Липецк",
+    "flag": "flags/ru-lip.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Lipetsk_Oblast.svg"
+  },
+  {
+    "id": "ru-mag",
+    "name": "Магаданская область",
+    "capital": "Магадан",
+    "flag": "flags/ru-mag.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Magadan_Oblast.svg"
+  },
+  {
+    "id": "ru-mow",
+    "name": "Москва",
+    "capital": "Москва",
+    "flag": "flags/ru-mow.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Moscow,_Russia.svg"
+  },
+  {
+    "id": "ru-mos",
+    "name": "Московская область",
+    "capital": "Красногорск (Дом Правительства области)",
+    "flag": "flags/ru-mos.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Moscow_oblast.svg"
+  },
+  {
+    "id": "ru-mur",
+    "name": "Мурманская область",
+    "capital": "Мурманск",
+    "flag": "flags/ru-mur.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Murmansk_Oblast.svg"
+  },
+  {
+    "id": "ru-nen",
+    "name": "Ненецкий автономный округ",
+    "capital": "Нарьян-Мар",
+    "flag": "flags/ru-nen.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Nenets_Autonomous_District.svg"
+  },
+  {
+    "id": "ru-niz",
+    "name": "Нижегородская область",
+    "capital": "Нижний Новгород",
+    "flag": "flags/ru-niz.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Nizhny_Novgorod_Region.svg"
+  },
+  {
+    "id": "ru-ngr",
+    "name": "Новгородская область",
+    "capital": "Великий Новгород",
+    "flag": "flags/ru-ngr.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Novgorod_Oblast.svg"
+  },
+  {
+    "id": "ru-nvs",
+    "name": "Новосибирская область",
+    "capital": "Новосибирск",
+    "flag": "flags/ru-nvs.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Novosibirsk_Oblast.svg"
+  },
+  {
+    "id": "ru-oms",
+    "name": "Омская область",
+    "capital": "Омск",
+    "flag": "flags/ru-oms.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Omsk_Oblast.svg"
+  },
+  {
+    "id": "ru-ore",
+    "name": "Оренбургская область",
+    "capital": "Оренбург",
+    "flag": "flags/ru-ore.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Orenburg_Oblast.svg"
+  },
+  {
+    "id": "ru-orl",
+    "name": "Орловская область",
+    "capital": "Орёл",
+    "flag": "flags/ru-orl.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Oryol_Oblast.svg"
+  },
+  {
+    "id": "ru-pnz",
+    "name": "Пензенская область",
+    "capital": "Пенза",
+    "flag": "flags/ru-pnz.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Penza_Oblast.svg"
+  },
+  {
+    "id": "ru-per",
+    "name": "Пермский край",
+    "capital": "Пермь",
+    "flag": "flags/ru-per.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Perm_Krai.svg"
+  },
+  {
+    "id": "ru-pri",
+    "name": "Приморский край",
+    "capital": "Владивосток",
+    "flag": "flags/ru-pri.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Primorsky_Krai.svg"
+  },
+  {
+    "id": "ru-psk",
+    "name": "Псковская область",
+    "capital": "Псков",
+    "flag": "flags/ru-psk.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Pskov_Oblast.svg"
+  },
+  {
+    "id": "ru-ad",
+    "name": "Республика Адыгея",
+    "capital": "Майкоп",
+    "flag": "flags/ru-ad.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Adygea.svg"
+  },
+  {
+    "id": "ru-al",
+    "name": "Республика Алтай",
+    "capital": "Горно-Алтайск",
+    "flag": "flags/ru-al.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Altai_Republic.svg"
+  },
+  {
+    "id": "ru-ba",
+    "name": "Республика Башкортостан",
+    "capital": "Уфа",
+    "flag": "flags/ru-ba.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Bashkortostan.svg"
+  },
+  {
+    "id": "buryatia",
+    "name": "Республика Бурятия",
+    "capital": "Улан-Удэ",
+    "flag": "flags/buryatia.svg",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Buryatia.svg"
+  },
+  {
+    "id": "ru-da",
+    "name": "Республика Дагестан",
+    "capital": "Махачкала",
+    "flag": "flags/ru-da.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Dagestan.svg"
+  },
+  {
+    "id": "ru-in",
+    "name": "Республика Ингушетия",
+    "capital": "Магас",
+    "flag": "flags/ru-in.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Ingushetia.svg"
+  },
+  {
+    "id": "ru-kl",
+    "name": "Республика Калмыкия",
+    "capital": "Элиста",
+    "flag": "flags/ru-kl.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Kalmykia.svg"
+  },
+  {
+    "id": "karelia",
+    "name": "Республика Карелия",
+    "capital": "Петрозаводск",
+    "flag": "flags/karelia.svg",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Karelia.svg"
+  },
+  {
+    "id": "ru-ko",
+    "name": "Республика Коми",
+    "capital": "Сыктывкар",
+    "flag": "flags/ru-ko.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Komi.svg"
+  },
+  {
+    "id": "crimea",
+    "name": "Республика Крым",
+    "capital": "Симферополь",
+    "flag": "flags/crimea.svg",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Crimea.svg"
+  },
+  {
+    "id": "ru-me",
+    "name": "Республика Марий Эл",
+    "capital": "Йошкар-Ола",
+    "flag": "flags/ru-me.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Mari_El.svg"
+  },
+  {
+    "id": "ru-mo",
+    "name": "Республика Мордовия",
+    "capital": "Саранск",
+    "flag": "flags/ru-mo.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Mordovia.svg"
+  },
+  {
+    "id": "ru-sa",
+    "name": "Республика Саха (Якутия)",
+    "capital": "Якутск",
+    "flag": "flags/ru-sa.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Sakha.svg"
+  },
+  {
+    "id": "ru-se",
+    "name": "Республика Северная Осетия — Алания",
+    "capital": "Владикавказ",
+    "flag": "flags/ru-se.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_North_Ossetia.svg"
+  },
+  {
+    "id": "tatarstan",
+    "name": "Республика Татарстан",
+    "capital": "Казань",
+    "flag": "flags/tatarstan.svg",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Tatarstan.svg"
+  },
+  {
+    "id": "ru-ty",
+    "name": "Республика Тыва",
+    "capital": "Кызыл",
+    "flag": "flags/ru-ty.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Tuva.svg"
+  },
+  {
+    "id": "ru-kk",
+    "name": "Республика Хакасия",
+    "capital": "Абакан",
+    "flag": "flags/ru-kk.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Khakassia.svg"
+  },
+  {
+    "id": "ru-ros",
+    "name": "Ростовская область",
+    "capital": "Ростов-на-Дону",
+    "flag": "flags/ru-ros.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Rostov_Oblast.svg"
+  },
+  {
+    "id": "ru-rya",
+    "name": "Рязанская область",
+    "capital": "Рязань",
+    "flag": "flags/ru-rya.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Ryazan_Oblast.svg"
+  },
+  {
+    "id": "ru-sam",
+    "name": "Самарская область",
+    "capital": "Самара",
+    "flag": "flags/ru-sam.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Samara_Oblast.svg"
+  },
+  {
+    "id": "ru-spe",
+    "name": "Санкт-Петербург",
+    "capital": "Санкт-Петербург",
+    "flag": "flags/ru-spe.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Saint_Petersburg.svg"
+  },
+  {
+    "id": "ru-sar",
+    "name": "Саратовская область",
+    "capital": "Саратов",
+    "flag": "flags/ru-sar.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Saratov_Oblast.svg"
+  },
+  {
+    "id": "ru-sak",
+    "name": "Сахалинская область",
+    "capital": "Южно-Сахалинск",
+    "flag": "flags/ru-sak.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Sakhalin_Oblast.svg"
+  },
+  {
+    "id": "ru-sve",
+    "name": "Свердловская область",
+    "capital": "Екатеринбург",
+    "flag": "flags/ru-sve.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Sverdlovsk_Oblast.svg"
+  },
+  {
+    "id": "sevastopol",
+    "name": "Севастополь",
+    "capital": "Севастополь",
+    "flag": "flags/sevastopol.svg",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Sevastopol.svg"
+  },
+  {
+    "id": "ru-smo",
+    "name": "Смоленская область",
+    "capital": "Смоленск",
+    "flag": "flags/ru-smo.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Smolensk_Oblast.svg"
+  },
+  {
+    "id": "ru-sta",
+    "name": "Ставропольский край",
+    "capital": "Ставрополь",
+    "flag": "flags/ru-sta.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Stavropol_Krai.svg"
+  },
+  {
+    "id": "ru-tam",
+    "name": "Тамбовская область",
+    "capital": "Тамбов",
+    "flag": "flags/ru-tam.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Tambov_Oblast.svg"
+  },
+  {
+    "id": "ru-tve",
+    "name": "Тверская область",
+    "capital": "Тверь",
+    "flag": "flags/ru-tve.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Tver_Oblast.svg"
+  },
+  {
+    "id": "ru-tom",
+    "name": "Томская область",
+    "capital": "Томск",
+    "flag": "flags/ru-tom.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Tomsk_Oblast.svg"
+  },
+  {
+    "id": "ru-tul",
+    "name": "Тульская область",
+    "capital": "Тула",
+    "flag": "flags/ru-tul.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Tula_Oblast.svg"
+  },
+  {
+    "id": "ru-tyu",
+    "name": "Тюменская область",
+    "capital": "Тюмень",
+    "flag": "flags/ru-tyu.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Tyumen_Oblast.svg"
+  },
+  {
+    "id": "ru-ud",
+    "name": "Удмуртская Республика",
+    "capital": "Ижевск",
+    "flag": "flags/ru-ud.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Udmurtia.svg"
+  },
+  {
+    "id": "ru-uly",
+    "name": "Ульяновская область",
+    "capital": "Ульяновск",
+    "flag": "flags/ru-uly.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Ulyanovsk_Oblast.svg"
+  },
+  {
+    "id": "ru-kha",
+    "name": "Хабаровский край",
+    "capital": "Хабаровск",
+    "flag": "flags/ru-kha.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Khabarovsk_Krai.svg"
+  },
+  {
+    "id": "ru-khm",
+    "name": "Ханты-Мансийский автономный округ — Югра",
+    "capital": "Ханты-Мансийск",
+    "flag": "flags/ru-khm.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Yugra.svg"
+  },
+  {
+    "id": "ru-che",
+    "name": "Челябинская область",
+    "capital": "Челябинск",
+    "flag": "flags/ru-che.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Chelyabinsk_Oblast.svg"
+  },
+  {
+    "id": "ru-ce",
+    "name": "Чеченская Республика",
+    "capital": "Грозный",
+    "flag": "flags/ru-ce.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Chechen_Republic.svg"
+  },
+  {
+    "id": "ru-cu",
+    "name": "Чувашская Республика — Чувашия",
+    "capital": "Чебоксары",
+    "flag": "flags/ru-cu.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Chuvashia.svg"
+  },
+  {
+    "id": "ru-chu",
+    "name": "Чукотский автономный округ",
+    "capital": "Анадырь",
+    "flag": "flags/ru-chu.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Chukotka.svg"
+  },
+  {
+    "id": "ru-yan",
+    "name": "Ямало-Ненецкий автономный округ",
+    "capital": "Салехард",
+    "flag": "flags/ru-yan.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Yamal-Nenets_Autonomous_District.svg"
+  },
+  {
+    "id": "ru-yar",
+    "name": "Ярославская область",
+    "capital": "Ярославль",
+    "flag": "flags/ru-yar.webp",
+    "flagSource": "https://commons.wikimedia.org/wiki/File:Flag_of_Yaroslavl_Oblast.svg"
   }
 ]
