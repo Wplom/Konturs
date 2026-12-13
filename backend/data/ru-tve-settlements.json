@@ -1,0 +1,72 @@
+[
+  {
+    "id": "q2288",
+    "name": "Тверь",
+    "population": 412806,
+    "latitude": 56.85783,
+    "longitude": 35.92193
+  },
+  {
+    "id": "q191465",
+    "name": "Ржев",
+    "population": 52619,
+    "latitude": 56.26558,
+    "longitude": 34.32757
+  },
+  {
+    "id": "q134181",
+    "name": "Вышний Волочёк",
+    "population": 42884,
+    "latitude": 57.59125,
+    "longitude": 34.56453
+  },
+  {
+    "id": "q196678",
+    "name": "Торжок",
+    "population": 39259,
+    "latitude": 57.03333,
+    "longitude": 34.96667
+  },
+  {
+    "id": "q146435",
+    "name": "Кимры",
+    "population": 38441,
+    "latitude": 56.86667,
+    "longitude": 37.35
+  },
+  {
+    "id": "q155095",
+    "name": "Конаково",
+    "population": 31169,
+    "latitude": 56.7129,
+    "longitude": 36.77831
+  },
+  {
+    "id": "q196798",
+    "name": "Удомля",
+    "population": 24716,
+    "latitude": 57.88333,
+    "longitude": 35.01667
+  },
+  {
+    "id": "q104654",
+    "name": "Бежецк",
+    "population": 20550,
+    "latitude": 57.78333,
+    "longitude": 36.7
+  },
+  {
+    "id": "q105298",
+    "name": "Бологое",
+    "population": 19310,
+    "latitude": 57.87872,
+    "longitude": 34.07887
+  },
+  {
+    "id": "q172366",
+    "name": "Нелидово",
+    "population": 17530,
+    "latitude": 56.21667,
+    "longitude": 32.78333
+  }
+]

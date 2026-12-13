@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router-dom'
 import regionAssociations from '../data/region-associations.json'
 import { useRegions } from '../hooks/useRegions.js'
+import { hasLocalMap } from '../utils/localMapRegions.js'
 import NotFoundPage from './NotFoundPage.jsx'
 import './RegionPage.css'
 
@@ -35,6 +36,12 @@ export default function RegionPage() {
 
       <div className="page-heading">
         <h1>{region.name}</h1>
+
+        {hasLocalMap(region.id) && (
+          <Link className="button button-secondary" to={`/regions/${region.id}/map`}>
+            Открыть карту региона
+          </Link>
+        )}
       </div>
 
       <section>

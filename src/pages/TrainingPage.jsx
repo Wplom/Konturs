@@ -95,7 +95,13 @@ function TrainingRound({ mode, regions }) {
   function nextQuestion() {
     if (isLastQuestion) {
       navigate('/results', {
-        state: { firstTryCount, hintedCount, total: questions.length, mode },
+        state: {
+          submissionId: crypto.randomUUID(),
+          firstTryCount,
+          hintedCount,
+          total: questions.length,
+          mode,
+        },
       })
       return
     }

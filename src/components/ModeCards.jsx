@@ -1,35 +1,21 @@
-import { Link } from 'react-router-dom'
-import './ModeCards.css'
-
-const modes = [
-  {
-    id: 'name',
-    title: 'По названию',
-    description: 'Прочитай название и найди регион на карте.',
-  },
-  {
-    id: 'flag',
-    title: 'По флагу',
-    description: 'Узнай регион по его флагу.',
-  },
-  {
-    id: 'capital',
-    title: 'По административному центру',
-    description: 'Определи, к какому региону относится город.',
-  },
-]
+import { Link } from 'react-router-dom';
+import { modes } from '../utils/modes';
+import './ModeCardsLayout.css';
 
 export default function ModeCards() {
   return (
-    <ul className="mode-grid">
-      {modes.map((mode) => (
-        <li key={mode.id}>
-          <Link className="mode-card" to={`/play/${mode.id}`}>
-            <strong className="mode-title">{mode.title}</strong>
-            <p>{mode.description}</p>
+    <ul className="mode-cards">
+      {modes.map(({ id, title, description, to, icon = id }) => (
+        <li key={id}>
+          <Link className="mode-card" to={to ?? `/play/${id}`}>
+            <span className={`mode-icon mode-icon-${icon}`} aria-hidden="true">
+              {id === 'name' ? 'Аа' : ''}
+            </span>
+            <strong className="mode-title">{title}</strong>
+            <p>{description}</p>
           </Link>
         </li>
       ))}
     </ul>
-  )
+  );
 }

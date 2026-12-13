@@ -1,0 +1,57 @@
+.account-page {
+  max-width: 32rem;
+}
+
+.account-card {
+  margin-top: 1.25rem;
+}
+
+.account-card > p:first-child {
+  margin-top: 0;
+}
+
+.account-card > .button {
+  margin-top: 1rem;
+}
+
+.account-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+  margin-bottom: 1.2rem;
+}
+
+.account-form {
+  display: grid;
+  gap: .9rem;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.account-form label {
+  display: grid;
+  gap: .4rem;
+  font-weight: 650;
+}
+
+.account-form input {
+  width: 100%;
+  min-width: 0;
+  padding: .68rem .85rem;
+  border: 1px solid #bdcec0;
+  border-radius: .5rem;
+  background: var(--white);
+  color: inherit;
+  font-weight: 400;
+}
+
+.account-page .button:disabled {
+  opacity: .65;
+  cursor: wait;
+}
+
+.account-error {
+  color: #983b2d;
+}

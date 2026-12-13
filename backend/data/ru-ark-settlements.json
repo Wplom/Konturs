@@ -1,0 +1,72 @@
+[
+  {
+    "id": "arkhangelsk",
+    "name": "Архангельск",
+    "latitude": 64.54103,
+    "longitude": 40.52868,
+    "population": 294914
+  },
+  {
+    "id": "severodvinsk",
+    "name": "Северодвинск",
+    "latitude": 64.56338,
+    "longitude": 39.82377,
+    "population": 155365
+  },
+  {
+    "id": "kotlas",
+    "name": "Котлас",
+    "latitude": 61.25369,
+    "longitude": 46.64394,
+    "population": 55614
+  },
+  {
+    "id": "koryazhma",
+    "name": "Коряжма",
+    "latitude": 61.31525,
+    "longitude": 47.16073,
+    "population": 33419
+  },
+  {
+    "id": "novodvinsk",
+    "name": "Новодвинск",
+    "latitude": 64.41573,
+    "longitude": 40.81445,
+    "population": 32366
+  },
+  {
+    "id": "mirny",
+    "name": "Мирный",
+    "latitude": 62.76235,
+    "longitude": 40.32864,
+    "population": 27034
+  },
+  {
+    "id": "velsk",
+    "name": "Вельск",
+    "latitude": 61.07126,
+    "longitude": 42.10023,
+    "population": 21502
+  },
+  {
+    "id": "nyandoma",
+    "name": "Няндома",
+    "latitude": 61.6613,
+    "longitude": 40.19704,
+    "population": 18010
+  },
+  {
+    "id": "onega",
+    "name": "Онега",
+    "latitude": 63.91164,
+    "longitude": 38.09482,
+    "population": 15691
+  },
+  {
+    "id": "kargopol",
+    "name": "Каргополь",
+    "latitude": 61.50912,
+    "longitude": 38.9408,
+    "population": 8648
+  }
+]

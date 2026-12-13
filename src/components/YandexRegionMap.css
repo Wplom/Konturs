@@ -1,0 +1,89 @@
+.yandex-region-map {
+  margin: 1rem 0;
+}
+
+.yandex-region-map-view {
+  position: relative;
+  height: clamp(18rem, 55vh, 34rem);
+  overflow: hidden;
+  border: 1px solid #d5e5d5;
+  border-radius: 0.85rem;
+  background: #edf3e6;
+}
+
+.yandex-region-map-source {
+  margin-top: 0.4rem;
+  font-size: 0.85rem;
+}
+
+.local-map-round {
+  margin-top: 1rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid #d5e5d5;
+  border-radius: 0.85rem;
+  background: #fff;
+}
+
+.local-map-round p {
+  margin: 0 0 0.65rem;
+}
+
+.local-map-round h2 {
+  margin: 0 0 0.65rem;
+}
+
+.yandex-region-pin {
+  position: relative;
+  width: max-content;
+  transform: translate(-50%, -50%);
+}
+
+.yandex-region-pin-button {
+  display: block;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #205b3e;
+  box-shadow: 0 0 0 1px #205b3e;
+  cursor: pointer;
+}
+
+.yandex-region-pin-button[data-answer="unanswered"] {
+  background: #4a5967;
+  box-shadow: 0 0 0 1px #4a5967;
+}
+
+.yandex-region-pin-button[data-answer="wrong"] {
+  background: #b63832;
+  box-shadow: 0 0 0 2px #b63832;
+}
+
+.yandex-region-pin-button[data-answer="correct"] {
+  background: #238242;
+  box-shadow: 0 0 0 2px #238242;
+}
+
+.yandex-region-pin-button[data-answer="hint"] {
+  border-color: #8e620c;
+  background: #ffe486;
+  box-shadow: 0 0 0 2px #8e620c;
+}
+
+.yandex-region-pin-button[aria-disabled="true"] {
+  cursor: default;
+}
+
+.yandex-region-pin-label {
+  position: absolute;
+  bottom: calc(100% + 0.5rem);
+  left: 50%;
+  padding: 0.25rem 0.6rem;
+  transform: translateX(-50%);
+  border: 1px solid #d5e5d5;
+  border-radius: 0.4rem;
+  white-space: nowrap;
+  background: #fff;
+  pointer-events: none;
+}

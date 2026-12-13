@@ -1,0 +1,72 @@
+[
+  {
+    "id": "q2592",
+    "name": "Кострома",
+    "population": 264952,
+    "latitude": 57.76806,
+    "longitude": 40.92694
+  },
+  {
+    "id": "q198182",
+    "name": "Шарья",
+    "population": 19869,
+    "latitude": 58.36667,
+    "longitude": 45.5
+  },
+  {
+    "id": "q132855",
+    "name": "Буй",
+    "population": 19639,
+    "latitude": 58.48333,
+    "longitude": 41.51667
+  },
+  {
+    "id": "q172448",
+    "name": "Нерехта",
+    "population": 18954,
+    "latitude": 57.45,
+    "longitude": 40.58333
+  },
+  {
+    "id": "q133291",
+    "name": "Волгореченск",
+    "population": 13998,
+    "latitude": 57.43333,
+    "longitude": 41.16667
+  },
+  {
+    "id": "q158114",
+    "name": "Мантурово",
+    "population": 12450,
+    "latitude": 58.33333,
+    "longitude": 44.76667
+  },
+  {
+    "id": "q134375",
+    "name": "Галич",
+    "population": 12358,
+    "latitude": 58.38333,
+    "longitude": 42.35
+  },
+  {
+    "id": "q172625",
+    "name": "Нея",
+    "population": 7439,
+    "latitude": 58.28333,
+    "longitude": 43.86667
+  },
+  {
+    "id": "q157936",
+    "name": "Макарьев",
+    "population": 5325,
+    "latitude": 57.88333,
+    "longitude": 43.8
+  },
+  {
+    "id": "q196380",
+    "name": "Солигалич",
+    "population": 5297,
+    "latitude": 59.08333,
+    "longitude": 42.28333
+  }
+]

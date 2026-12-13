@@ -1,0 +1,72 @@
+[
+  {
+    "id": "q2235",
+    "name": "Великий Новгород",
+    "population": 222669,
+    "latitude": 58.52099,
+    "longitude": 31.27579
+  },
+  {
+    "id": "q132714",
+    "name": "Боровичи",
+    "population": 46325,
+    "latitude": 58.4,
+    "longitude": 33.91667
+  },
+  {
+    "id": "q196479",
+    "name": "Старая Русса",
+    "population": 26285,
+    "latitude": 57.98333,
+    "longitude": 31.35
+  },
+  {
+    "id": "q198135",
+    "name": "Чудово",
+    "population": 13776,
+    "latitude": 59.12806,
+    "longitude": 31.65917
+  },
+  {
+    "id": "q132947",
+    "name": "Валдай",
+    "population": 13601,
+    "latitude": 57.96667,
+    "longitude": 33.25
+  },
+  {
+    "id": "q178238",
+    "name": "Пестово",
+    "population": 13598,
+    "latitude": 58.6,
+    "longitude": 35.81667
+  },
+  {
+    "id": "q157945",
+    "name": "Малая Вишера",
+    "population": 9477,
+    "latitude": 58.85,
+    "longitude": 32.21667
+  },
+  {
+    "id": "q176337",
+    "name": "Окуловка",
+    "population": 9093,
+    "latitude": 58.38333,
+    "longitude": 33.3
+  },
+  {
+    "id": "q196390",
+    "name": "Сольцы",
+    "population": 7999,
+    "latitude": 58.11667,
+    "longitude": 30.31667
+  },
+  {
+    "id": "q197595",
+    "name": "Холм",
+    "population": 3045,
+    "latitude": 57.15,
+    "longitude": 31.18333
+  }
+]

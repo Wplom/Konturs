@@ -1,0 +1,72 @@
+[
+  {
+    "id": "q959",
+    "name": "Владивосток",
+    "population": 594201,
+    "latitude": 43.115,
+    "longitude": 131.88528
+  },
+  {
+    "id": "q196934",
+    "name": "Уссурийск",
+    "population": 178803,
+    "latitude": 43.8,
+    "longitude": 131.95
+  },
+  {
+    "id": "q156658",
+    "name": "Находка",
+    "population": 133859,
+    "latitude": 42.81667,
+    "longitude": 132.88333
+  },
+  {
+    "id": "q103993",
+    "name": "Артём",
+    "population": 108274,
+    "latitude": 43.35,
+    "longitude": 132.18333
+  },
+  {
+    "id": "q103850",
+    "name": "Арсеньев",
+    "population": 46543,
+    "latitude": 44.16667,
+    "longitude": 133.26667
+  },
+  {
+    "id": "q105342",
+    "name": "Большой Камень",
+    "population": 40387,
+    "latitude": 43.11667,
+    "longitude": 132.35
+  },
+  {
+    "id": "q196446",
+    "name": "Спасск-Дальний",
+    "population": 34370,
+    "latitude": 44.6,
+    "longitude": 132.81667
+  },
+  {
+    "id": "q157478",
+    "name": "Лесозаводск",
+    "population": 34289,
+    "latitude": 45.46667,
+    "longitude": 133.4
+  },
+  {
+    "id": "q178090",
+    "name": "Партизанск",
+    "population": 32635,
+    "latitude": 43.13333,
+    "longitude": 133.13333
+  },
+  {
+    "id": "q7054",
+    "name": "Дальнегорск",
+    "population": 32310,
+    "latitude": 44.55389,
+    "longitude": 135.56611
+  }
+]

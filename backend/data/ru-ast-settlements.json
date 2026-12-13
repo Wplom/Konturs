@@ -1,0 +1,44 @@
+[
+  {
+    "id": "q3927",
+    "name": "Астрахань",
+    "population": 465990,
+    "latitude": 46.35,
+    "longitude": 48.035
+  },
+  {
+    "id": "q104201",
+    "name": "Ахтубинск",
+    "population": 34873,
+    "latitude": 48.28333,
+    "longitude": 46.16667
+  },
+  {
+    "id": "q141290",
+    "name": "Знаменск",
+    "population": 23487,
+    "latitude": 48.58333,
+    "longitude": 45.75
+  },
+  {
+    "id": "q197410",
+    "name": "Харабали",
+    "population": 18073,
+    "latitude": 47.4,
+    "longitude": 47.25
+  },
+  {
+    "id": "q144123",
+    "name": "Камызяк",
+    "population": 15912,
+    "latitude": 46.11667,
+    "longitude": 48.08333
+  },
+  {
+    "id": "q163986",
+    "name": "Нариманов",
+    "population": 10798,
+    "latitude": 46.68333,
+    "longitude": 47.85
+  }
+]

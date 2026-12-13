@@ -1,0 +1,72 @@
+[
+  {
+    "id": "naryan-mar",
+    "name": "Нарьян-Мар",
+    "latitude": 67.63802,
+    "longitude": 53.0071,
+    "population": 24056
+  },
+  {
+    "id": "iskateley",
+    "name": "Искателей",
+    "latitude": 67.67624,
+    "longitude": 53.12922,
+    "population": 7326
+  },
+  {
+    "id": "krasnoye",
+    "name": "Красное",
+    "latitude": 67.8343,
+    "longitude": 53.60175,
+    "population": 1262
+  },
+  {
+    "id": "nes",
+    "name": "Несь",
+    "latitude": 66.60087,
+    "longitude": 44.67874,
+    "population": 1254
+  },
+  {
+    "id": "nizhnyaya-pesha",
+    "name": "Нижняя Пёша",
+    "latitude": 66.75252,
+    "longitude": 47.76018,
+    "population": 623
+  },
+  {
+    "id": "oma",
+    "name": "Ома",
+    "latitude": 66.64323,
+    "longitude": 46.4948,
+    "population": 602
+  },
+  {
+    "id": "nelmin-nos",
+    "name": "Нельмин-Нос",
+    "latitude": 67.9798,
+    "longitude": 52.95753,
+    "population": 599
+  },
+  {
+    "id": "khorey-ver",
+    "name": "Хорей-Вер",
+    "latitude": 67.42281,
+    "longitude": 58.05007,
+    "population": 539
+  },
+  {
+    "id": "indiga",
+    "name": "Индига",
+    "latitude": 67.65523,
+    "longitude": 49.03707,
+    "population": 518
+  },
+  {
+    "id": "telviska",
+    "name": "Тельвиска",
+    "latitude": 67.63599,
+    "longitude": 52.8863,
+    "population": 490
+  }
+]
