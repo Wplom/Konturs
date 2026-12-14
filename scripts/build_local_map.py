@@ -16,6 +16,7 @@ from shapely import (
     coverage_invalid_edges,
     coverage_is_valid,
     coverage_simplify,
+    get_parts,
     make_valid,
     orient_polygons,
     set_precision,
@@ -29,6 +30,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 OSM_API = "https://api.openstreetmap.org/api/0.6"
 POLYGON_API = "https://polygons.openstreetmap.fr/get_geojson.py"
 WIKIDATA_API = "https://www.wikidata.org/w/api.php"
+MAP_COORDINATE_GRID = 0.00001
 REGION_ISO_CODES = {
     "buryatia": "RU-BU",
     "kaliningrad": "RU-KGD",
@@ -36,6 +38,7 @@ REGION_ISO_CODES = {
     "karelia": "RU-KR",
     "tatarstan": "RU-TA",
 }
+FEDERAL_CITY_DISTRICT_LEVELS = {"ru-mow": "8", "ru-spe": "5", "sevastopol": "5"}
 
 
 def download(url):
@@ -112,18 +115,31 @@ def load_current_polygon(relation_id):
     return polygon
 
 
+def subarea_ids(relation):
+    return [
+        member.attrib["ref"]
+        for member in relation.findall("member")
+        if member.get("type") == "relation" and member.get("role") == "subarea"
+    ]
+
+
 def build_districts(args):
     region = load_relations([args.osm_id])[0]
     tags = osm_tags(region)
     expected_iso = args.iso_code or REGION_ISO_CODES.get(args.region_id, args.region_id.upper())
-    if tags.get("ISO3166-2") != expected_iso or tags.get("admin_level") != "4":
+    matches_sevastopol = (
+        args.region_id == "sevastopol"
+        and args.osm_id == "3788485"
+        and tags.get("wikidata") == "Q17436425"
+    )
+    if tags.get("admin_level") != "4" or not (tags.get("ISO3166-2") == expected_iso or matches_sevastopol):
         raise ValueError(f"Для {args.region_id} ожидается отношение OSM уровня 4 с кодом {expected_iso}.")
 
-    district_ids = args.district_ids or [
-        member.attrib["ref"]
-        for member in region.findall("member")
-        if member.get("type") == "relation" and member.get("role") == "subarea"
-    ]
+    district_level = args.district_level or FEDERAL_CITY_DISTRICT_LEVELS.get(args.region_id, "6")
+    district_ids = args.district_ids or subarea_ids(region)
+    if district_ids and not args.district_ids and args.region_id == "ru-mow" and district_level == "8":
+        districts = load_relations(district_ids)
+        district_ids = [child for district in districts for child in subarea_ids(district)]
     if not district_ids:
         raise ValueError("В OSM нет списка районов. Их номера можно передать через --district-ids.")
 
@@ -132,7 +148,7 @@ def build_districts(args):
     shapes = []
     for relation in load_relations(list(dict.fromkeys(district_ids))):
         tags = osm_tags(relation)
-        if tags.get("admin_level") != args.district_level or tags.get("boundary") != "administrative":
+        if tags.get("admin_level") != district_level or tags.get("boundary") != "administrative":
             continue
         name = tags.get("name:ru") or tags.get("name")
         if not name:
@@ -142,7 +158,7 @@ def build_districts(args):
         shapes.append(load_polygon(relation.attrib["id"]))
 
     if not shapes:
-        raise ValueError(f"Не найдено границ районов уровня {args.district_level}.")
+        raise ValueError(f"Не найдено границ районов уровня {district_level}.")
 
     region_shape = load_polygon(args.osm_id)
     if not coverage_is_valid(shapes):
@@ -173,13 +189,17 @@ def build_districts(args):
                 "Если это проверенная территория вне районов, добавь --include-uncovered-area."
             )
         print(f"В общий контур добавлена территория вне районов ({uncovered_share:.1%}).")
-        shapes.append(orient_polygons(uncovered))
+        shapes.extend(
+            orient_polygons(part)
+            for part in get_parts(uncovered)
+            if not set_precision(part, MAP_COORDINATE_GRID).is_empty
+        )
 
     if not coverage_is_valid(shapes):
         raise ValueError("Границы районов и дополнительная территория не образуют согласованное покрытие.")
 
     simplified = [
-        orient_polygons(set_precision(polygon, 0.00001))
+        orient_polygons(set_precision(polygon, MAP_COORDINATE_GRID))
         for polygon in coverage_simplify(shapes, tolerance=0.002)
     ]
     if not coverage_is_valid(simplified) or any(
@@ -342,13 +362,13 @@ def parse_arguments():
     parser = argparse.ArgumentParser(description="Собрать три файла для карты региона «Контуров».")
     parser.add_argument("region_id", help="Идентификатор региона в проекте, например ru-mur")
     parser.add_argument("osm_id", help="Номер отношения региона в OpenStreetMap")
-    source = parser.add_mutually_exclusive_group(required=True)
+    source = parser.add_mutually_exclusive_group()
     source.add_argument("--citypopulation", help="Имя региональной страницы, например murmansk")
     source.add_argument("--settlements-csv", type=Path, help="Свой CSV с населением и координатами")
     parser.add_argument("--min-population", type=int, help="Нижний порог для малонаселённого региона")
     parser.add_argument("--include-urban-settlements", action="store_true", help="Включить посёлки городского типа из CityPopulation")
     parser.add_argument("--district-ids", nargs="+", help="Номера районов OSM, если список нужно задать явно")
-    parser.add_argument("--district-level", default="6", help="Уровень границ районов в OSM, по умолчанию 6")
+    parser.add_argument("--district-level", help="Уровень границ районов в OSM, если нужен свой уровень")
     parser.add_argument("--iso-code", help="Код ISO выбранного отношения, если идентификатор проекта отличается")
     parser.add_argument("--include-uncovered-area", action="store_true", help="Добавить в общий контур проверенную территорию вне районов")
     parser.add_argument("--output-dir", type=Path, default=PROJECT_ROOT / "backend" / "data")
@@ -377,7 +397,7 @@ def main():
             raise ValueError(f"Файл уже существует. Для новой выгрузки укажи --output-dir: {path}")
 
     boundary, districts = build_districts(args)
-    settlements = choose_settlements(args, boundary)
+    settlements = choose_settlements(args, boundary) if args.citypopulation or args.settlements_csv else []
     args.output_dir.mkdir(parents=True, exist_ok=True)
     write_files({
         boundary_path: mapping(boundary),

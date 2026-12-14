@@ -9,14 +9,15 @@ from .forms import LocalMapImportForm, RegionCreateForm, RegionForm
 from .models import LocalMapData, Region
 
 
-def region_data(region, map_ids, include_associations=False):
+def region_data(region, map_modes, include_associations=False):
     data = {
         "id": region.pk,
         "name": region.name,
         "capital": region.capital,
         "flag": region.flag,
         "flagSource": region.flag_source,
-        "hasLocalMap": region.pk in map_ids,
+        "hasLocalMap": region.pk in map_modes,
+        "localModes": map_modes.get(region.pk, ()),
     }
 
     if include_associations:
@@ -30,9 +31,12 @@ def region_data(region, map_ids, include_associations=False):
     return data
 
 
-def available_map_ids(legacy_regions):
-    stored_ids = LocalMapData.objects.exclude(metadata={}).values_list("region_id", flat=True)
-    return set(legacy_regions).union(stored_ids)
+def available_map_modes(legacy_regions):
+    default_modes = ("cities", "districts")
+    stored = LocalMapData.objects.exclude(metadata={}).values_list("region_id", "metadata__localModes")
+    return {**dict.fromkeys(legacy_regions, default_modes), **{
+        region_id: modes or default_modes for region_id, modes in stored
+    }}
 
 
 @require_http_methods(["GET", "POST"])
@@ -45,9 +49,9 @@ def regions_list(request, legacy_regions, legacy_local_map):
     if include_associations:
         regions = regions.select_related("associations")
 
-    map_ids = available_map_ids(legacy_regions)
+    map_modes = available_map_modes(legacy_regions)
     return JsonResponse(
-        [region_data(region, map_ids, include_associations) for region in regions],
+        [region_data(region, map_modes, include_associations) for region in regions],
         safe=False,
     )
 
@@ -63,7 +67,7 @@ def region_detail(request, region_id, legacy_regions, legacy_local_map):
     if region is None:
         return JsonResponse({"error": "Регион не найден."}, status=404)
 
-    return JsonResponse(region_data(region, available_map_ids(legacy_regions), True))
+    return JsonResponse(region_data(region, available_map_modes(legacy_regions), True))
 
 
 @require_http_methods(["GET", "POST"])

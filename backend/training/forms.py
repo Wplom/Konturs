@@ -72,8 +72,9 @@ class LocalMapImportForm(forms.Form):
     citypopulation = forms.RegexField(
         regex=r"\A[a-z0-9][a-z0-9-]*\Z",
         max_length=80,
+        required=False,
         label="Имя страницы CityPopulation",
-        help_text="Последняя часть адреса страницы, например cecenija.",
+        help_text="Последняя часть адреса страницы, например cecenija. Оставьте пустым для карты только с районами.",
         error_messages={"invalid": "Введите имя страницы латиницей, например cecenija."},
     )
     min_population = forms.IntegerField(

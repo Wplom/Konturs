@@ -41,12 +41,14 @@ function ExistingTestForm({ session, testId }) {
 function TestForm({ session, test }) {
   const { regions, status, retry } = useRegions()
   const [picked, setPicked] = useState(() => test?.regions.map((region) => region.id) ?? [])
+  const [mode, setMode] = useState(test?.mode ?? 'cities')
   const [search, setSearch] = useState('')
   const [saving, setSaving] = useState(false)
   const [saveError, setSaveError] = useState('')
   const navigate = useNavigate()
-  const available = regions.filter((region) => region.hasLocalMap)
-  const names = new Map(available.map((region) => [region.id, region.name]))
+  const available = regions.filter((region) => region.localModes?.includes(mode) ?? region.hasLocalMap)
+  const availableIds = new Set(available.map((region) => region.id))
+  const names = new Map(regions.map((region) => [region.id, region.name]))
   const initialNames = new Map(test?.regions.map((region) => [region.id, region.name]))
   const remaining = available.filter((region) => !picked.includes(region.id))
   const query = search.trim().toLocaleLowerCase('ru')
@@ -72,7 +74,7 @@ function TestForm({ session, test }) {
     try {
       const id = await saveCustomTest(test?.id, {
         title: form.get('title'),
-        mode: form.get('mode'),
+        mode,
         isPublic: form.has('public'),
         regionIds: picked,
       }, session.csrfToken)
@@ -93,7 +95,7 @@ function TestForm({ session, test }) {
         </label>
         <div className="custom-test-field">
           <label htmlFor="custom-test-mode">Режим</label>
-          <select id="custom-test-mode" name="mode" defaultValue={test?.mode ?? 'cities'}>
+          <select id="custom-test-mode" value={mode} onChange={(event) => setMode(event.target.value)}>
             {Object.entries(customTestModeLabels).map(([id, name]) => <option key={id} value={id}>{name}</option>)}
           </select>
         </div>
@@ -147,7 +149,7 @@ function TestForm({ session, test }) {
                 const name = names.get(id) ?? initialNames.get(id) ?? id
                 return (
                   <li key={id}>
-                    <span>{name}{status === 'ready' && !names.has(id) && ' · Карта недоступна'}</span>
+                    <span>{name}{status === 'ready' && !availableIds.has(id) && ' · Режим недоступен'}</span>
                     <div className="custom-test-actions">
                       <button type="button" className="button button-secondary" disabled={index === 0}
                         aria-label={`Выше — ${name}`} onClick={() => moveRegion(index, -1)}>↑</button>
@@ -163,7 +165,11 @@ function TestForm({ session, test }) {
           )}
         </fieldset>
         {saveError && <p className="account-error" role="alert">{saveError}</p>}
-        <button className="button button-primary" type="submit" disabled={!picked.length || status !== 'ready'}>
+        <button
+          className="button button-primary"
+          type="submit"
+          disabled={!picked.length || status !== 'ready' || picked.some((id) => !availableIds.has(id))}
+        >
           {saving ? 'Сохраняем…' : 'Сохранить тест'}
         </button>
       </fieldset>

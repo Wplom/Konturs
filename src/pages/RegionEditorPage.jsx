@@ -182,7 +182,8 @@ function MapFields() {
       </label>
       <label>
         Имя страницы CityPopulation
-        <input name="citypopulation" placeholder="Например, cecenija" autoCapitalize="none" maxLength={80} required />
+        <input name="citypopulation" placeholder="Например, cecenija" autoCapitalize="none" maxLength={80} />
+        <small>Оставь поле пустым для карты только с районами.</small>
       </label>
       <label>
         Минимальная численность населения

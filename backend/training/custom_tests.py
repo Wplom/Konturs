@@ -6,7 +6,7 @@ from django.http import JsonResponse
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods
 
-from .catalog_views import available_map_ids
+from .catalog_views import available_map_modes
 from .models import CustomTest, CustomTestResult, LOCAL_TEST_MODES, Region
 
 
@@ -54,8 +54,9 @@ def save_test(request, test, legacy_regions):
         return JsonResponse({"error": "Добавьте хотя бы один регион. Регионы не должны повторяться."}, status=400)
 
     selected = set(region_ids)
-    if not selected <= available_map_ids(legacy_regions) or Region.objects.filter(pk__in=selected).count() != len(selected):
-        return JsonResponse({"error": "У каждого выбранного региона должна быть локальная карта."}, status=400)
+    map_modes = available_map_modes(legacy_regions)
+    if not all(mode in map_modes.get(region_id, ()) for region_id in selected) or Region.objects.filter(pk__in=selected).count() != len(selected):
+        return JsonResponse({"error": "У каждого выбранного региона должна быть карта для этого режима."}, status=400)
 
     creating = test.pk is None
     test.title = title.strip()
@@ -95,11 +96,15 @@ def detail(request, test_id, legacy_regions):
         return save_test(request, test, legacy_regions)
 
     names = dict(Region.objects.filter(pk__in=test.region_ids).values_list("pk", "name"))
-    map_ids = available_map_ids(legacy_regions)
+    map_modes = available_map_modes(legacy_regions)
     return JsonResponse({
         **summary(test, request.user),
         "regions": [
-            {"id": region_id, "name": names.get(region_id, region_id), "available": region_id in names and region_id in map_ids}
+            {
+                "id": region_id,
+                "name": names.get(region_id, region_id),
+                "available": region_id in names and test.mode in map_modes.get(region_id, ()),
+            }
             for region_id in test.region_ids
         ],
     })

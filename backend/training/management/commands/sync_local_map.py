@@ -19,7 +19,7 @@ class Command(BaseCommand):
     def add_arguments(self, parser):
         parser.add_argument("region_id")
         parser.add_argument("osm_id")
-        source = parser.add_mutually_exclusive_group(required=True)
+        source = parser.add_mutually_exclusive_group()
         source.add_argument("--citypopulation")
         source.add_argument("--settlements-csv", type=Path)
         parser.add_argument("--min-population", type=int)
@@ -45,7 +45,7 @@ class Command(BaseCommand):
 
         arguments = [sys.executable, "-X", "utf8", str(generator), region_id, options["osm_id"]]
         for option in ("citypopulation", "settlements_csv", "min_population", "district_level", "iso_code"):
-            if options[option] is not None:
+            if options[option] not in (None, ""):
                 arguments.extend(("--" + option.replace("_", "-"), str(options[option])))
         for option in ("include_uncovered_area", "include_urban_settlements"):
             if options[option]:
@@ -91,6 +91,7 @@ class Command(BaseCommand):
                 "populationSources": sources,
                 "includesRuralSettlements": bool(options["settlements_csv"]),
                 "minSettlementPopulation": options["min_population"],
+                "localModes": ["cities", "districts"] if options["citypopulation"] or options["settlements_csv"] else ["districts"],
             }
 
             with transaction.atomic():

@@ -56,11 +56,10 @@ export default function LocalMapActivity({ region, boundary, districts, settleme
   }
   const modes = [
     { id: 'overview', label: 'Обзор' },
-    {
+    ...(settlements.length > 0 ? [{
       id: 'cities',
       label: region.includesRuralSettlements ? 'По населённым пунктам' : 'По городам',
-      disabled: settlements.length === 0,
-    },
+    }] : []),
     { id: 'districts', label: 'По районам', disabled: districts.length === 0 },
   ]
   const instruction = mode === 'districts'
@@ -197,28 +196,21 @@ export default function LocalMapActivity({ region, boundary, districts, settleme
         training={training}
       />
 
-      {!isTraining && (
+      {!isTraining && settlements.length > 0 && (
         <>
           <h2>{region.includesRuralSettlements ? 'Крупнейшие населённые пункты' : 'Крупнейшие города'}</h2>
-
-          {settlements.length === 0 ? (
-            <p>В этом регионе пока нет населённых пунктов для тренировки.</p>
-          ) : (
-            <>
-              <ol>
-                {settlements.map((settlement) => (
-                  <li key={settlement.id}>
-                    {settlement.name} — {populationFormatter.format(settlement.population)} чел.
-                  </li>
-                ))}
-              </ol>
-              <ul>
-                {region.populationSources.map((source) => (
-                  <li key={source.url}><a href={source.url}>{source.label}</a></li>
-                ))}
-              </ul>
-            </>
-          )}
+          <ol>
+            {settlements.map((settlement) => (
+              <li key={settlement.id}>
+                {settlement.name} — {populationFormatter.format(settlement.population)} чел.
+              </li>
+            ))}
+          </ol>
+          <ul>
+            {region.populationSources.map((source) => (
+              <li key={source.url}><a href={source.url}>{source.label}</a></li>
+            ))}
+          </ul>
         </>
       )}
     </>
