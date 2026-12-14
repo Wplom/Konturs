@@ -443,7 +443,7 @@ def main():
     print(f"Муниципальных образований: {len(districts['features'])}. Населённых пунктов: {len(settlements)}.")
     west, south, east, north = boundary.bounds
     if east - west > 180:
-        print("Карта охватывает 180-й меридиан. Начальную область просмотра подбери отдельно.")
+        print("Карта пересекает 180-й меридиан. Команда sync_local_map рассчитает область просмотра.")
     else:
         print(f"Область просмотра для Django: [[{west:.5f}, {north:.5f}], [{east:.5f}, {south:.5f}]]")
 

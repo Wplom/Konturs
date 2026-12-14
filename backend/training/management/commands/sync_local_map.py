@@ -35,6 +35,7 @@ class Command(BaseCommand):
             raise CommandError(f"В справочнике нет региона {region_id}. Сначала добавь его в каталог.")
 
         try:
+            from shapely import get_coordinates
             from shapely.geometry import shape
         except ImportError as error:
             raise CommandError("Установи shapely и beautifulsoup4 в Python-окружение Django.") from error
@@ -76,9 +77,16 @@ class Command(BaseCommand):
                 raise CommandError("Не удалось запустить генератор карты.") from error
 
             boundary = read_json(data_dir / f"{region_id}-boundary.geojson")
-            west, south, east, north = shape(boundary).bounds
+            geometry = shape(boundary)
+            west, south, east, north = geometry.bounds
             if east - west > 180:
-                raise CommandError("Для карты через 180-й меридиан нужны отдельные границы обзора.")
+                longitudes = get_coordinates(geometry)[:, 0] % 360
+                wrapped_west = float(longitudes.min())
+                wrapped_east = float(longitudes.max())
+                if wrapped_east - wrapped_west > 180 or not wrapped_west <= 180 <= wrapped_east:
+                    raise CommandError("Не удалось определить область просмотра через 180-й меридиан.")
+                west = wrapped_west
+                east = wrapped_east - 360
 
             sources = []
             if options["citypopulation"]:

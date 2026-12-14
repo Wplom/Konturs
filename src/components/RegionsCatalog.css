@@ -1,0 +1,96 @@
+.regions-catalog .page-heading {
+  margin-bottom: 1.5rem;
+}
+
+.regions-catalog .page-heading p {
+  max-width: 43rem;
+  margin: .8rem 0 0;
+  color: var(--muted, #53655a);
+}
+
+.regions-catalog .search-field {
+  display: grid;
+  gap: .45rem;
+  max-width: 28rem;
+  margin-bottom: 1rem;
+  font-weight: 650;
+}
+
+.regions-catalog .search-field input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: .68rem .85rem;
+  border: 1px solid #bdcec0;
+  border-radius: .5rem;
+  background: var(--white, #fff);
+  color: inherit;
+  font: inherit;
+  font-weight: 400;
+}
+
+.regions-catalog .region-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.regions-catalog .region-card,
+.regions-catalog .notice {
+  display: block;
+  box-sizing: border-box;
+  padding: 1.3rem;
+  border: 1px solid var(--border, #dbe4d8);
+  border-radius: .85rem;
+  background: var(--white, #fff);
+  color: inherit;
+}
+
+.regions-catalog .region-card {
+  height: 100%;
+  text-decoration: none;
+}
+
+.regions-catalog .region-card:hover {
+  border-color: #83a891;
+  background: #f3f9f2;
+}
+
+.regions-catalog .region-flag {
+  display: block;
+  width: 5rem;
+  max-width: 100%;
+  height: 3.15rem;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.regions-catalog .region-card h2 {
+  margin: .8rem 0 0;
+  font-size: 1.22rem;
+  overflow-wrap: anywhere;
+}
+
+.regions-catalog .region-card p {
+  margin: .35rem 0 0;
+  color: var(--muted, #53655a);
+}
+
+.regions-catalog .notice .button {
+  margin-top: .7rem;
+}
+
+@media (max-width: 55rem) {
+  .regions-catalog .region-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 38rem) {
+  .regions-catalog .region-grid {
+    grid-template-columns: 1fr;
+  }
+}

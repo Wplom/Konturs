@@ -5,6 +5,34 @@ import './YandexRegionMap.css'
 const apiKey = import.meta.env.VITE_YMAPS_API_KEY?.trim()
 
 const mapMargin = [24, 24, 24, 24]
+const wrappingWorld = { cycledX: true, cycledY: false }
+
+function mercatorLatitude(latitude) {
+  const radians = latitude * Math.PI / 180
+  return Math.asinh(Math.tan(radians))
+}
+
+function locationAcrossAntimeridian(bounds, size) {
+  const [[west, north], [east, south]] = bounds
+  const wrappedEast = east + 360
+  const projectedNorth = mercatorLatitude(north)
+  const projectedSouth = mercatorLatitude(south)
+  const midpoint = (projectedNorth + projectedSouth) / 2
+  const center = [
+    ((west + wrappedEast) / 2 + 180) % 360 - 180,
+    Math.atan(Math.sinh(midpoint)) * 180 / Math.PI,
+  ]
+  if (!size) return { center, zoom: 3 }
+
+  const [top, right, bottom, left] = mapMargin
+  const longitudeSpan = (wrappedEast - west) / 360
+  const latitudeSpan = (projectedNorth - projectedSouth) / (2 * Math.PI)
+  const scale = Math.min(
+    (size.width - left - right) / (256 * longitudeSpan),
+    (size.height - top - bottom) / (256 * latitudeSpan),
+  )
+  return { center, zoom: Math.log2(Math.max(1, scale)) }
+}
 
 const customization = [
   {
@@ -97,7 +125,26 @@ export default function YandexRegionMap({ bounds, boundary, districts, settlemen
   const [loadError, setLoadError] = React.useState(false)
   const [openedId, setOpenedId] = React.useState(null)
   const [selectedDistrictId, setSelectedDistrictId] = React.useState(null)
-  const location = React.useMemo(() => ({ bounds }), [bounds])
+  const mapView = React.useRef(null)
+  const [mapSize, setMapSize] = React.useState(null)
+  const crossesAntimeridian = bounds[0][0] > bounds[1][0]
+  const location = React.useMemo(
+    () => crossesAntimeridian ? locationAcrossAntimeridian(bounds, mapSize) : { bounds },
+    [bounds, crossesAntimeridian, mapSize],
+  )
+
+  React.useEffect(() => {
+    if (!crossesAntimeridian || !components || !mapView.current) return
+
+    const observer = new ResizeObserver(([entry]) => {
+      const { width, height } = entry.contentRect
+      if (width > mapMargin[1] + mapMargin[3] && height > mapMargin[0] + mapMargin[2]) {
+        setMapSize({ width, height })
+      }
+    })
+    observer.observe(mapView.current)
+    return () => observer.disconnect()
+  }, [components, crossesAntimeridian])
 
   React.useEffect(() => {
     if (!apiKey) return
@@ -180,8 +227,13 @@ export default function YandexRegionMap({ bounds, boundary, districts, settlemen
 
   return (
     <figure className="yandex-region-map">
-      <div className="yandex-region-map-view">
-        <YMap location={location} margin={mapMargin} mode="vector">
+      <div className="yandex-region-map-view" ref={mapView}>
+        <YMap
+          location={location}
+          margin={mapMargin}
+          mode="vector"
+          {...(crossesAntimeridian ? { worldOptions: wrappingWorld } : {})}
+        >
           <YMapDefaultSchemeLayer customization={customization} />
           <YMapDefaultFeaturesLayer />
           <YMapFeature geometry={boundary} style={boundaryStyle} />
