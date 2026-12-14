@@ -37,12 +37,13 @@ export function saveCustomTestResult({ testId, ...result }) {
   return saveResult(`/api/custom-tests/${testId}/results/`, result)
 }
 
-export async function loadTrainingHistory(signal) {
-  const response = await fetch(resultsUrl, { signal })
+export async function loadTrainingHistory(kind, page, signal) {
+  const query = new URLSearchParams({ kind, page: String(page) })
+  const response = await fetch(`${resultsUrl}?${query}`, { signal })
   const data = await readResponse(response)
-  if (!Array.isArray(data.results)) {
+  if (!Array.isArray(data.results) || !Number.isInteger(data.page) || !Number.isInteger(data.pageCount)) {
     throw new Error('Сервер вернул неожиданный формат истории.')
   }
 
-  return { rounds: data.results, customTests: data.customTests ?? [] }
+  return data
 }

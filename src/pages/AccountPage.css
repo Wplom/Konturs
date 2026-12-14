@@ -2,6 +2,14 @@
   max-width: 32rem;
 }
 
+.account-page:has(> .training-history) {
+  max-width: 52rem;
+}
+
+.account-page > .account-card:not(.training-history) {
+  max-width: 32rem;
+}
+
 .account-card {
   margin-top: 1.25rem;
 }

@@ -80,6 +80,27 @@
   transform: translateY(-.13rem);
 }
 
+.mode-cards .mode-icon-local::before,
+.mode-cards .mode-icon-local::after {
+  position: absolute;
+  width: 1.46rem;
+  height: 1.23rem;
+  content: "";
+}
+
+.mode-cards .mode-icon-local::before {
+  background: currentColor;
+  clip-path: polygon(0 13%, 34% 0, 66% 13%, 100% 0, 100% 87%, 66% 100%, 34% 87%, 0 100%);
+}
+
+.mode-cards .mode-icon-local::after {
+  background:
+    radial-gradient(circle .1rem at 19% 46%, currentColor 99%, transparent),
+    radial-gradient(circle .1rem at 80% 56%, currentColor 99%, transparent),
+    linear-gradient(90deg, #e9f3e8 31%, currentColor 31% 37%, #e9f3e8 37% 63%, currentColor 63% 69%, #e9f3e8 69%);
+  clip-path: polygon(8% 21%, 34% 10%, 66% 23%, 92% 10%, 92% 79%, 66% 90%, 34% 77%, 8% 90%);
+}
+
 @media (max-width: 65rem) {
   .mode-cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));

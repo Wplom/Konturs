@@ -82,9 +82,10 @@ class Command(BaseCommand):
 
             sources = []
             if options["citypopulation"]:
+                country = "ukraine" if region_id == "crimea" else "russia"
                 sources.append({
                     "label": "Численность населения · CityPopulation",
-                    "url": f"https://www.citypopulation.de/en/russia/{options['citypopulation']}/",
+                    "url": f"https://www.citypopulation.de/en/{country}/{options['citypopulation']}/",
                 })
             metadata = {
                 "bounds": [[west, north], [east, south]],

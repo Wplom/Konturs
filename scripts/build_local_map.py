@@ -39,6 +39,15 @@ REGION_ISO_CODES = {
     "tatarstan": "RU-TA",
 }
 FEDERAL_CITY_DISTRICT_LEVELS = {"ru-mow": "8", "ru-spe": "5", "sevastopol": "5"}
+# These OSM relations use Wikidata identifiers instead of ISO3166-2 tags.
+REGION_OSM_IDENTITIES = {
+    "crimea": ("3795586", "Q15966495"),
+    "sevastopol": ("3788485", "Q17436425"),
+}
+# The current Crimea relation omits these four districts from its subareas.
+CRIMEA_ADDITIONAL_DISTRICTS = ("19261230", "1754552", "1754553", "1754558")
+# Sarov's OSM municipal boundary spans Nizhny Novgorod Oblast and Mordovia.
+SHARED_DISTRICT_SETTLEMENTS = {"ru-niz": {"2031968": "q193522"}}
 
 
 def download(url):
@@ -127,12 +136,12 @@ def build_districts(args):
     region = load_relations([args.osm_id])[0]
     tags = osm_tags(region)
     expected_iso = args.iso_code or REGION_ISO_CODES.get(args.region_id, args.region_id.upper())
-    matches_sevastopol = (
-        args.region_id == "sevastopol"
-        and args.osm_id == "3788485"
-        and tags.get("wikidata") == "Q17436425"
-    )
-    if tags.get("admin_level") != "4" or not (tags.get("ISO3166-2") == expected_iso or matches_sevastopol):
+    osm_identity = REGION_OSM_IDENTITIES.get(args.region_id)
+    if tags.get("admin_level") != "4" or not (
+        tags.get("ISO3166-2") == expected_iso or osm_identity == (args.osm_id, tags.get("wikidata"))
+    ):
+        if osm_identity is not None and not args.iso_code:
+            raise ValueError(f"Для {args.region_id} укажи отношение OpenStreetMap {osm_identity[0]}.")
         raise ValueError(f"Для {args.region_id} ожидается отношение OSM уровня 4 с кодом {expected_iso}.")
 
     district_level = args.district_level or FEDERAL_CITY_DISTRICT_LEVELS.get(args.region_id, "6")
@@ -140,6 +149,8 @@ def build_districts(args):
     if district_ids and not args.district_ids and args.region_id == "ru-mow" and district_level == "8":
         districts = load_relations(district_ids)
         district_ids = [child for district in districts for child in subarea_ids(district)]
+    if not args.district_ids and args.region_id == "crimea" and args.osm_id == REGION_OSM_IDENTITIES["crimea"][0]:
+        district_ids.extend(CRIMEA_ADDITIONAL_DISTRICTS)
     if not district_ids:
         raise ValueError("В OSM нет списка районов. Их номера можно передать через --district-ids.")
 
@@ -174,6 +185,18 @@ def build_districts(args):
                 if not edge.is_empty
             )
             raise ValueError(f"После загрузки свежих линий OpenStreetMap границы всё ещё не сходятся: {conflicts}.")
+
+    shared_districts = SHARED_DISTRICT_SETTLEMENTS.get(args.region_id, {})
+    settlement_areas = {}
+    for index, relation_id in enumerate(ids):
+        if relation_id in shared_districts and not region_shape.covers(shapes[index]):
+            settlement_areas[shared_districts[relation_id]] = shapes[index]
+            intersection = shapes[index].intersection(region_shape)
+            clipped = union_all([
+                part for part in get_parts(intersection) if part.geom_type in ("Polygon", "MultiPolygon")
+            ])
+            shapes[index] = validate_polygon(clipped, relation_id)
+            print(f"{names[index]}: использую часть округа в границе региона.", flush=True)
 
     district_union = union_all(shapes)
     outside = district_union.difference(region_shape).area / region_shape.area
@@ -218,11 +241,12 @@ def build_districts(args):
     ]
     features.sort(key=lambda feature: feature["properties"]["name"])
     boundary = orient_polygons(union_all(simplified))
-    return boundary, {"type": "FeatureCollection", "features": features}
+    return boundary, {"type": "FeatureCollection", "features": features}, settlement_areas
 
 
-def load_citypopulation(page, include_urban_settlements):
-    url = f"https://www.citypopulation.de/en/russia/{page}/"
+def load_citypopulation(region_id, page, include_urban_settlements):
+    country = "ukraine" if region_id == "crimea" else "russia"
+    url = f"https://www.citypopulation.de/en/{country}/{page}/"
     soup = BeautifulSoup(download(url), "html.parser")
     table = soup.select_one("table#ts")
     if table is None:
@@ -276,7 +300,7 @@ def load_settlement_csv(path):
         return settlements
 
 
-def fill_coordinates(settlements, boundary):
+def fill_coordinates(settlements, boundary, settlement_areas, *, use_russian_labels=False):
     for settlement in settlements:
         if not re.fullmatch(r"q[1-9][0-9]*", settlement["id"]):
             raise ValueError(f"У пункта «{settlement['name']}» нет идентификатора Wikidata. Используй CSV.")
@@ -284,9 +308,12 @@ def fill_coordinates(settlements, boundary):
     for start in range(0, len(settlements), 40):
         batch = settlements[start:start + 40]
         ids = "|".join(settlement["id"].upper() for settlement in batch)
-        query = urlencode({"action": "wbgetentities", "ids": ids, "props": "claims", "format": "json"})
-        data = json.loads(download(f"{WIKIDATA_API}?{query}"))
+        parameters = {"action": "wbgetentities", "ids": ids, "props": "claims", "format": "json"}
+        if use_russian_labels:
+            parameters.update(props="claims|labels", languages="ru")
+        data = json.loads(download(f"{WIKIDATA_API}?{urlencode(parameters)}"))
         for settlement in batch:
+            area = settlement_areas.get(settlement["id"], boundary)
             entity = data.get("entities", {}).get(settlement["id"].upper(), {})
             claims = entity.get("claims", {}).get("P625", [])
             for claim in sorted(claims, key=lambda value: value.get("rank") != "preferred"):
@@ -295,18 +322,21 @@ def fill_coordinates(settlements, boundary):
                     continue
                 latitude = round(value["latitude"], 5)
                 longitude = round(value["longitude"], 5)
-                if boundary.covers(Point(longitude, latitude)):
+                if area.covers(Point(longitude, latitude)):
                     settlement.update(latitude=latitude, longitude=longitude)
+                    russian_label = entity.get("labels", {}).get("ru", {}).get("value")
+                    if russian_label:
+                        settlement["name"] = russian_label
                     break
             else:
                 raise ValueError(f"Координаты «{settlement['name']}» отсутствуют или лежат вне выбранного региона. Используй CSV.")
 
 
-def choose_settlements(args, boundary):
+def choose_settlements(args, boundary, settlement_areas):
     if args.settlements_csv:
         settlements = load_settlement_csv(args.settlements_csv)
     else:
-        settlements = load_citypopulation(args.citypopulation, args.include_urban_settlements)
+        settlements = load_citypopulation(args.region_id, args.citypopulation, args.include_urban_settlements)
 
     settlements.sort(key=lambda entry: entry["population"], reverse=True)
     if args.min_population is None:
@@ -322,15 +352,16 @@ def choose_settlements(args, boundary):
         raise ValueError("В выбранных данных есть повторяющиеся идентификаторы.")
 
     if args.settlements_csv is None:
-        fill_coordinates(settlements, boundary)
+        fill_coordinates(settlements, boundary, settlement_areas, use_russian_labels=args.region_id == "crimea")
     elif any(not entry["id"] for entry in settlements):
         raise ValueError("В CSV у каждого выбранного пункта должен быть id.")
 
     for entry in settlements:
+        area = settlement_areas.get(entry["id"], boundary)
         if not (
             -180 <= entry["longitude"] <= 180
             and -90 <= entry["latitude"] <= 90
-            and boundary.covers(Point(entry["longitude"], entry["latitude"]))
+            and area.covers(Point(entry["longitude"], entry["latitude"]))
         ):
             raise ValueError(f"Некорректные координаты пункта «{entry['name']}».")
 
@@ -396,8 +427,11 @@ def main():
         if path.exists():
             raise ValueError(f"Файл уже существует. Для новой выгрузки укажи --output-dir: {path}")
 
-    boundary, districts = build_districts(args)
-    settlements = choose_settlements(args, boundary) if args.citypopulation or args.settlements_csv else []
+    boundary, districts, settlement_areas = build_districts(args)
+    settlements = (
+        choose_settlements(args, boundary, settlement_areas)
+        if args.citypopulation or args.settlements_csv else []
+    )
     args.output_dir.mkdir(parents=True, exist_ok=True)
     write_files({
         boundary_path: mapping(boundary),

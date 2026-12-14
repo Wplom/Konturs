@@ -19,6 +19,5 @@ export const modes = [
     title: 'Города и районы',
     description: 'Выбери регион в каталоге и найди его города и районы на карте.',
     to: '/regions',
-    icon: 'capital',
   },
 ];

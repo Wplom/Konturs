@@ -2,6 +2,7 @@ import json
 from uuid import UUID
 
 from django.core.exceptions import ValidationError
+from django.core.paginator import Paginator
 from django.http import JsonResponse
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods
@@ -22,6 +23,40 @@ def result_data(result, region_names):
     }
 
 
+def round_history(history, regions):
+    history = list(history)
+    ids = {result.region_id for result in history if result.region_id}
+    names = {region_id: regions[region_id]["name"] for region_id in ids if region_id in regions}
+    names.update(Region.objects.filter(pk__in=ids).values_list("pk", "name"))
+    return [result_data(result, names) for result in history]
+
+
+def training_history(request, regions):
+    rounds = TrainingResult.objects.filter(user=request.user)
+    tests = CustomTestResult.objects.filter(user=request.user)
+    kind = request.GET.get("kind")
+    if kind is None:
+        return JsonResponse({
+            "results": round_history(rounds[:20], regions),
+            "customTests": [custom_result_data(result) for result in tests[:20]],
+        })
+
+    if kind == "rounds":
+        page = Paginator(rounds, 10).get_page(request.GET.get("page"))
+        items = round_history(page.object_list, regions)
+    elif kind == "tests":
+        page = Paginator(tests, 10).get_page(request.GET.get("page"))
+        items = [custom_result_data(result) for result in page.object_list]
+    else:
+        return JsonResponse({"error": "Выбери раунды или пройденные тесты."}, status=400)
+
+    return JsonResponse({
+        "results": items,
+        "page": page.number,
+        "pageCount": page.paginator.num_pages,
+    })
+
+
 @never_cache
 @require_http_methods(["GET", "POST"])
 def results(request, regions):
@@ -29,15 +64,7 @@ def results(request, regions):
         return JsonResponse({"error": "Войди, чтобы сохранять и смотреть результаты."}, status=401)
 
     if request.method == "GET":
-        history = list(TrainingResult.objects.filter(user=request.user)[:20])
-        ids = {result.region_id for result in history if result.region_id}
-        names = {region_id: regions[region_id]["name"] for region_id in ids if region_id in regions}
-        names.update(Region.objects.filter(pk__in=ids).values_list("pk", "name"))
-        tests = CustomTestResult.objects.filter(user=request.user)[:20]
-        return JsonResponse({
-            "results": [result_data(result, names) for result in history],
-            "customTests": [custom_result_data(result) for result in tests],
-        })
+        return training_history(request, regions)
 
     try:
         body = json.loads(request.body)

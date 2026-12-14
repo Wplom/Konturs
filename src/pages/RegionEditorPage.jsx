@@ -10,7 +10,7 @@ const actions = {
   edit: { title: 'Изменить регион', permission: 'changeRegion', submit: 'Сохранить изменения', progress: 'Сохраняем изменения…' },
   delete: { title: 'Удалить регион', permission: 'deleteRegion', submit: 'Удалить регион', progress: 'Удаляем регион…' },
   importMap: {
-    title: 'Добавить карту городов и районов',
+    title: 'Импорт локальной карты',
     permission: 'importLocalMap',
     submit: 'Импортировать карту',
     progress: 'Импортируем карту. Это может занять несколько минут.',
@@ -21,7 +21,7 @@ export default function RegionEditorPage({ action = 'create' }) {
   const { regionId } = useParams()
   const { session, error } = useCatalogSession()
   const { title, permission } = actions[action]
-  const loadRegion = action === 'edit' || action === 'delete'
+  const loadRegion = Boolean(regionId)
 
   return (
     <section className="account-page region-editor">
@@ -66,6 +66,7 @@ function EditorForm({ session, regionId, region, action }) {
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
   const importing = action === 'importMap'
+  const updatingMap = importing && region.hasLocalMap
   const deleting = action === 'delete'
 
   async function submit(event) {
@@ -97,7 +98,10 @@ function EditorForm({ session, regionId, region, action }) {
 
       const regionPath = `/regions/${data.id}`
       const offerMap = action === 'create' && session.permissions.importLocalMap
-      navigate(offerMap ? `${regionPath}/map/import` : regionPath, { replace: true })
+      navigate(offerMap ? `${regionPath}/map/import` : regionPath, {
+        replace: true,
+        state: importing ? { mapSaved: true } : undefined,
+      })
     } catch (problem) {
       setError(problem instanceof TypeError ? 'Не удалось связаться с сервером.' : problem.message)
     } finally {
@@ -108,7 +112,15 @@ function EditorForm({ session, regionId, region, action }) {
   return (
     <form className="content-card account-card" onSubmit={submit}>
       <fieldset className="account-form" disabled={saving}>
-        {importing && <MapFields />}
+        {importing && (
+          <>
+            <div>
+              <p><strong>{region.name}</strong></p>
+              {updatingMap && <p>Новые контуры и города появятся после успешного импорта.</p>}
+            </div>
+            <MapFields />
+          </>
+        )}
         {deleting && (
           <div>
             <p><strong>{region.name}</strong></p>
@@ -119,9 +131,11 @@ function EditorForm({ session, regionId, region, action }) {
         {error && <p className="account-error" role="alert">{error}</p>}
         <div className="region-editor-actions">
           <button className={`button ${deleting ? 'region-editor-delete' : 'button-primary'}`} type="submit">
-            {actions[action].submit}
+            {updatingMap ? 'Обновить карту' : actions[action].submit}
           </button>
-          {regionId && <Link to={`/regions/${regionId}`}>{importing ? 'Сделать позже' : 'Отмена'}</Link>}
+          {regionId && (
+            <Link to={`/regions/${regionId}`}>{importing && !updatingMap ? 'Сделать позже' : 'Отмена'}</Link>
+          )}
         </div>
         {saving && <p role="status">{actions[action].progress}</p>}
       </fieldset>

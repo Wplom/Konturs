@@ -1,4 +1,4 @@
-import { Link, useParams } from 'react-router-dom'
+import { Link, useLocation, useParams } from 'react-router-dom'
 import { useCatalogSession } from '../hooks/useCatalogSession.js'
 import { useRegions } from '../hooks/useRegions.js'
 import NotFoundPage from './NotFoundPage.jsx'
@@ -8,6 +8,7 @@ export default function RegionPage() {
   const { regionId } = useParams()
   const { regions, status, retry } = useRegions({ regionId })
   const { session } = useCatalogSession()
+  const { state } = useLocation()
 
   if (status === 'loading') {
     return <p className="region-notice" role="status">Загружаем регионы…</p>
@@ -40,6 +41,7 @@ export default function RegionPage() {
 
       <div className="page-heading">
         <h1>{region.name}</h1>
+        {state?.mapSaved && <p role="status">Карта сохранена и доступна для тренировок.</p>}
 
         <div className="region-detail-actions">
           {region.hasLocalMap && (
@@ -47,9 +49,9 @@ export default function RegionPage() {
               Открыть карту региона
             </Link>
           )}
-          {!region.hasLocalMap && session?.permissions?.importLocalMap && (
+          {session?.permissions?.importLocalMap && (
             <Link className="button button-secondary" to={`/regions/${region.id}/map/import`}>
-              Добавить карту городов и районов
+              {region.hasLocalMap ? 'Обновить карту' : 'Добавить карту городов и районов'}
             </Link>
           )}
           {session?.permissions?.changeRegion && (
