@@ -7,6 +7,8 @@ import ResultsPage from './pages/ResultsPage';
 import RegionsPage from './pages/RegionsPage';
 import RegionPage from './pages/RegionPage';
 import RegionEditorPage from './pages/RegionEditorPage';
+import CustomTestEditorPage from './pages/CustomTestEditorPage';
+import { CustomTestPage, CustomTestsListPage } from './pages/CustomTestsPages';
 import LocalMapPage from './pages/LocalMapPage.jsx';
 import AccountPage from './pages/AccountPage.jsx';
 import AboutPage from './pages/AboutPage';
@@ -27,6 +29,10 @@ export default function App() {
         <Route path="regions/:regionId/delete" element={<RegionEditorPage action="delete" />} />
         <Route path="regions/:regionId/map" element={<LocalMapPage />} />
         <Route path="regions/:regionId/map/import" element={<RegionEditorPage action="importMap" />} />
+        <Route path="tests" element={<CustomTestsListPage />} />
+        <Route path="tests/new" element={<CustomTestEditorPage />} />
+        <Route path="tests/:testId" element={<CustomTestPage />} />
+        <Route path="tests/:testId/edit" element={<CustomTestEditorPage />} />
         <Route path="account" element={<AccountPage />} />
         <Route path="about" element={<AboutPage />} />
         <Route path="*" element={<NotFoundPage />} />

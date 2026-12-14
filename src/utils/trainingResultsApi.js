@@ -12,11 +12,11 @@ async function readResponse(response) {
   return data
 }
 
-export async function saveTrainingResult(result) {
+async function saveResult(url, result) {
   const session = await getAccountSession()
   if (!session.user) return false
 
-  const response = await fetch(resultsUrl, {
+  const response = await fetch(url, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -29,6 +29,14 @@ export async function saveTrainingResult(result) {
   return true
 }
 
+export function saveTrainingResult(result) {
+  return saveResult(resultsUrl, result)
+}
+
+export function saveCustomTestResult({ testId, ...result }) {
+  return saveResult(`/api/custom-tests/${testId}/results/`, result)
+}
+
 export async function loadTrainingHistory(signal) {
   const response = await fetch(resultsUrl, { signal })
   const data = await readResponse(response)
@@ -36,5 +44,5 @@ export async function loadTrainingHistory(signal) {
     throw new Error('Сервер вернул неожиданный формат истории.')
   }
 
-  return data.results
+  return { rounds: data.results, customTests: data.customTests ?? [] }
 }

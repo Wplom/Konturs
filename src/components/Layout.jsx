@@ -14,6 +14,7 @@ export default function Layout() {
           <nav className="header-nav" aria-label="Основная навигация">
             <NavLink to="/play">Тренировка</NavLink>
             <NavLink to="/regions">Каталог</NavLink>
+            <NavLink to="/tests">Тесты</NavLink>
             <NavLink to="/about">О проекте</NavLink>
             <NavLink to="/account">Аккаунт</NavLink>
           </nav>

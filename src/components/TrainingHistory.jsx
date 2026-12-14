@@ -41,19 +41,43 @@ export default function TrainingHistory() {
         </div>
       )}
       {!error && history === null && <p role="status">Загружаем историю…</p>}
-      {history?.length === 0 && <p>Пока нет сохранённых раундов.</p>}
-      {history?.length > 0 && (
-        <ol>
-          {history.map((result) => (
-            <li key={result.id}>
-              <strong>{result.regionName} · {result.modeLabel}</strong>
-              <br />
-              {result.firstTryCount} из {result.total} с первой попытки ·{' '}
-              <time dateTime={result.finishedAt}>{formatDate.format(new Date(result.finishedAt))}</time>
-            </li>
-          ))}
-        </ol>
+      {history && (
+        <>
+          <h3>Пройденные тесты</h3>
+          <ResultList results={history.customTests} emptyText="Пока нет пройденных тестов." />
+          <h3>Раунды</h3>
+          <ResultList results={history.rounds} emptyText="Пока нет сохранённых раундов." />
+        </>
       )}
     </section>
+  )
+}
+
+function ResultList({ results, emptyText }) {
+  if (!results.length) return <p>{emptyText}</p>
+
+  return (
+    <ol>
+      {results.map((result) => (
+        <li key={result.id}>
+          <strong>{result.testTitle ?? result.regionName} · {result.modeLabel}</strong>
+          <br />
+          {result.firstTryCount} из {result.total} с первой попытки ·{' '}
+          <time dateTime={result.finishedAt}>{formatDate.format(new Date(result.finishedAt))}</time>
+          {result.regionScores && (
+            <details>
+              <summary>Результаты по регионам</summary>
+              <ul>
+                {result.regionScores.map((score) => (
+                  <li key={score.regionId}>
+                    {score.regionName} — {score.total ? `${score.firstTryCount} из ${score.total}` : 'регион пропущен'}
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
+        </li>
+      ))}
+    </ol>
   )
 }

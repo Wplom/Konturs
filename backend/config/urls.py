@@ -6,6 +6,7 @@ from django.http import JsonResponse
 from django.urls import include, path
 from django.views.decorators.http import require_GET
 
+from training import custom_tests
 from training.models import LocalMapData
 from training.views import results
 
@@ -150,6 +151,9 @@ urlpatterns = [
     path("api/auth/login/", account_views.login, name="auth-login"),
     path("api/auth/logout/", account_views.logout, name="auth-logout"),
     path("api/training/results/", results, {"regions": LOCAL_MAP_REGIONS}, name="training-results"),
+    path("api/custom-tests/", custom_tests.tests, {"legacy_regions": LOCAL_MAP_REGIONS}, name="custom-tests"),
+    path("api/custom-tests/<int:test_id>/", custom_tests.detail, {"legacy_regions": LOCAL_MAP_REGIONS}, name="custom-test"),
+    path("api/custom-tests/<int:test_id>/results/", custom_tests.submit_result, name="custom-test-results"),
     path("api/regions/", include("training.catalog_urls"), {
         "legacy_regions": LOCAL_MAP_REGIONS,
         "legacy_local_map": local_map,

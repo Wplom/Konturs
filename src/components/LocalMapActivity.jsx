@@ -19,8 +19,25 @@ function shuffleQuestions(questions) {
   return shuffled
 }
 
-export default function LocalMapActivity({ region, boundary, districts, settlements }) {
-  const [round, setRound] = useState(null)
+function createRound(mode, districts, settlements) {
+  const questions = mode === 'districts'
+    ? districts.map((district) => ({ id: district.id, name: district.properties.name }))
+    : settlements
+
+  return {
+    submissionId: crypto.randomUUID(),
+    mode,
+    questions: shuffleQuestions(questions),
+    index: 0,
+    selectedId: null,
+    wrongAttempts: 0,
+    hintShown: false,
+    firstTryCount: 0,
+  }
+}
+
+export default function LocalMapActivity({ region, boundary, districts, settlements, fixedMode, renderRoundResult }) {
+  const [round, setRound] = useState(() => fixedMode ? createRound(fixedMode, districts, settlements) : null)
   const isTraining = round !== null
   const mode = round?.mode ?? 'overview'
   const bounds = mode === 'cities' ? region.settlementBounds ?? region.bounds : region.bounds
@@ -57,20 +74,7 @@ export default function LocalMapActivity({ region, boundary, districts, settleme
     : 'Жёлтым подсвечена нужная точка.'
 
   function startRound(nextMode) {
-    const questions = nextMode === 'districts'
-      ? districts.map((district) => ({ id: district.id, name: district.properties.name }))
-      : settlements
-
-    setRound({
-      submissionId: crypto.randomUUID(),
-      mode: nextMode,
-      questions: shuffleQuestions(questions),
-      index: 0,
-      selectedId: null,
-      wrongAttempts: 0,
-      hintShown: false,
-      firstTryCount: 0,
-    })
+    setRound(createRound(nextMode, districts, settlements))
   }
 
   function changeMode(nextMode) {
@@ -112,7 +116,7 @@ export default function LocalMapActivity({ region, boundary, districts, settleme
 
   return (
     <>
-      <div className="actions" role="group" aria-label="Режим карты">
+      {!fixedMode && <div className="actions" role="group" aria-label="Режим карты">
         {modes.map(({ id, label, disabled }) => (
           <button
             key={id}
@@ -125,7 +129,7 @@ export default function LocalMapActivity({ region, boundary, districts, settleme
             {label}
           </button>
         ))}
-      </div>
+      </div>}
 
       {isTraining && (
         <div className="local-map-round">
@@ -165,7 +169,10 @@ export default function LocalMapActivity({ region, boundary, districts, settleme
             </button>
           )}
           {!currentQuestion && (
-            <>
+            renderRoundResult ? renderRoundResult({
+              total: round.questions.length,
+              firstTryCount: round.firstTryCount,
+            }) : <>
               <TrainingResultSave
                 key={round.submissionId}
                 submissionId={round.submissionId}

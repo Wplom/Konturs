@@ -1,0 +1,111 @@
+.custom-test-editor {
+  max-width: 44rem;
+}
+
+.custom-tests > section + section,
+.custom-test-stage {
+  margin-top: 1.5rem;
+}
+
+.custom-tests h1,
+.custom-test-list h3 {
+  overflow-wrap: anywhere;
+}
+
+.custom-test-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.custom-test-list h3,
+.custom-test-order {
+  margin: 0;
+}
+
+.custom-test-plan,
+.custom-test-order {
+  padding-inline-start: 1.6rem;
+}
+
+.custom-test-plan li + li,
+.custom-test-order li + li {
+  margin-top: .55rem;
+}
+
+.custom-test-edit-link {
+  display: inline-block;
+  margin-inline-start: 1rem;
+}
+
+.custom-test-editor .custom-test-checkbox,
+.custom-test-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem;
+}
+
+.custom-test-checkbox {
+  align-items: center;
+  width: fit-content;
+}
+
+.custom-test-field {
+  display: grid;
+  gap: .4rem;
+}
+
+.custom-test-region-results {
+  display: grid;
+  gap: .3rem;
+  max-height: 13rem;
+  margin: 0;
+  padding: .2rem .25rem .2rem .2rem;
+  list-style: none;
+  overflow: auto;
+}
+
+.custom-test-region-results .button {
+  width: 100%;
+  justify-content: space-between;
+  gap: .5rem;
+  text-align: left;
+}
+
+.custom-test-editor input[type="checkbox"] {
+  width: auto;
+}
+
+.custom-test-editor select {
+  width: 100%;
+  min-width: 0;
+  padding: .68rem .85rem;
+  border: 1px solid #bdcec0;
+  border-radius: .5rem;
+  background: var(--white);
+  color: inherit;
+  font: inherit;
+  font-weight: 400;
+}
+
+.custom-test-regions legend {
+  margin-bottom: .6rem;
+  padding: 0;
+  font-weight: 700;
+}
+
+.custom-test-order .custom-test-actions {
+  margin-top: .3rem;
+}
+
+.custom-test-order .button {
+  min-height: 2rem;
+  padding: .35rem .65rem;
+}
+
+.custom-test-editor .button:disabled {
+  opacity: .55;
+  cursor: default;
+}

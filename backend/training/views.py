@@ -6,7 +6,8 @@ from django.http import JsonResponse
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods
 
-from .models import LocalMapData, Region, TrainingResult
+from .custom_tests import custom_result_data
+from .models import CustomTestResult, LocalMapData, Region, TrainingResult
 
 
 def result_data(result, region_names):
@@ -32,7 +33,11 @@ def results(request, regions):
         ids = {result.region_id for result in history if result.region_id}
         names = {region_id: regions[region_id]["name"] for region_id in ids if region_id in regions}
         names.update(Region.objects.filter(pk__in=ids).values_list("pk", "name"))
-        return JsonResponse({"results": [result_data(result, names) for result in history]})
+        tests = CustomTestResult.objects.filter(user=request.user)[:20]
+        return JsonResponse({
+            "results": [result_data(result, names) for result in history],
+            "customTests": [custom_result_data(result) for result in tests],
+        })
 
     try:
         body = json.loads(request.body)

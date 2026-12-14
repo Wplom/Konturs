@@ -10,6 +10,76 @@ class TrainingMode(models.TextChoices):
     LOCAL_DISTRICTS = "districts", "По районам региона"
 
 
+LOCAL_TEST_MODES = (TrainingMode.LOCAL_CITIES, TrainingMode.LOCAL_DISTRICTS)
+LOCAL_TEST_MODE_CHOICES = [(mode.value, mode.label) for mode in LOCAL_TEST_MODES]
+
+
+class CustomTest(models.Model):
+    owner = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        verbose_name="автор",
+        related_name="custom_tests",
+        on_delete=models.CASCADE,
+    )
+    title = models.CharField("название", max_length=120)
+    mode = models.CharField(
+        "режим тренировки",
+        max_length=12,
+        choices=LOCAL_TEST_MODE_CHOICES,
+    )
+    is_public = models.BooleanField("опубликован", default=False)
+    region_ids = models.JSONField("порядок регионов", default=list)
+
+    class Meta:
+        ordering = ["-pk"]
+        verbose_name = "пользовательский тест"
+        verbose_name_plural = "пользовательские тесты"
+        constraints = [
+            models.CheckConstraint(
+                condition=models.Q(mode__in=LOCAL_TEST_MODES),
+                name="custom_test_local_mode",
+            ),
+        ]
+
+    def __str__(self):
+        return self.title
+
+
+class CustomTestResult(models.Model):
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        verbose_name="игрок",
+        related_name="custom_test_results",
+        on_delete=models.CASCADE,
+    )
+    test = models.ForeignKey(
+        CustomTest, verbose_name="тест", null=True, on_delete=models.SET_NULL
+    )
+    submission_id = models.UUIDField("идентификатор прохождения", editable=False)
+    test_title = models.CharField("название теста", max_length=120)
+    mode = models.CharField("режим тренировки", max_length=12, choices=LOCAL_TEST_MODE_CHOICES)
+    total = models.PositiveIntegerField("всего вопросов")
+    first_try_count = models.PositiveIntegerField("верных ответов с первой попытки")
+    region_scores = models.JSONField("результаты по регионам")
+    finished_at = models.DateTimeField("время завершения", auto_now_add=True)
+
+    class Meta:
+        ordering = ["-finished_at", "-pk"]
+        verbose_name = "результат пользовательского теста"
+        verbose_name_plural = "результаты пользовательских тестов"
+        constraints = [
+            models.UniqueConstraint(fields=["user", "submission_id"], name="custom_test_result_unique_submission"),
+            models.CheckConstraint(
+                condition=models.Q(total__gt=0, first_try_count__lte=models.F("total")),
+                name="custom_test_result_valid_score",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(mode__in=LOCAL_TEST_MODES),
+                name="custom_test_result_local_mode",
+            ),
+        ]
+
+
 class TrainingResult(models.Model):
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,
