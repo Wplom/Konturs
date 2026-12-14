@@ -1,13 +1,10 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import LocalMapActivity from '../components/LocalMapActivity.jsx'
-import { hasLocalMap } from '../utils/localMapRegions.js'
 import NotFoundPage from './NotFoundPage.jsx'
 
 export default function LocalMapPage() {
   const { regionId } = useParams()
-
-  if (!hasLocalMap(regionId)) return <NotFoundPage />
 
   return <RegionLocalMap key={regionId} regionId={regionId} />
 }
@@ -24,6 +21,11 @@ function RegionLocalMap({ regionId }) {
         const response = await fetch(`/api/regions/${regionId}/local-map/`, {
           signal: controller.signal,
         })
+
+        if (response.status === 404) {
+          if (!controller.signal.aborted) setResult({ status: 'not-found' })
+          return
+        }
 
         if (!response.ok) {
           throw new Error(`HTTP ${response.status}`)
@@ -61,6 +63,8 @@ function RegionLocalMap({ regionId }) {
     setResult({ status: 'loading' })
     setAttempt((previous) => previous + 1)
   }
+
+  if (result.status === 'not-found') return <NotFoundPage />
 
   return (
     <section>

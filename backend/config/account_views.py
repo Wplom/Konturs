@@ -9,6 +9,8 @@ from django.middleware.csrf import get_token
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_GET, require_POST
 
+from training.catalog_permissions import ADD_REGION, CHANGE_REGION, DELETE_REGION, IMPORT_LOCAL_MAP
+
 
 def read_form_data(request, fields):
     try:
@@ -34,6 +36,12 @@ def session_response(request, status=200):
                 else None
             ),
             "csrfToken": get_token(request),
+            "permissions": {
+                "addRegion": user.has_perm(ADD_REGION),
+                "changeRegion": user.has_perm(CHANGE_REGION),
+                "deleteRegion": user.has_perm(DELETE_REGION),
+                "importLocalMap": user.has_perm(IMPORT_LOCAL_MAP),
+            },
         },
         status=status,
     )

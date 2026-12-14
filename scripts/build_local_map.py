@@ -12,6 +12,8 @@ from xml.etree import ElementTree
 
 from bs4 import BeautifulSoup
 from shapely import (
+    build_area,
+    coverage_invalid_edges,
     coverage_is_valid,
     coverage_simplify,
     make_valid,
@@ -20,7 +22,7 @@ from shapely import (
     union_all,
 )
 from shapely.errors import GEOSException
-from shapely.geometry import Point, mapping, shape
+from shapely.geometry import LineString, Point, mapping, shape
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -72,13 +74,41 @@ def load_polygon(relation_id):
     print(f"Загружаю контур OSM {relation_id}", flush=True)
     time.sleep(0.35)
     data = json.loads(download(f"{POLYGON_API}?id={relation_id}&params=0"))
-    polygon = make_valid(shape(data))
-    if polygon.geom_type not in ("Polygon", "MultiPolygon") or polygon.is_empty:
+    return validate_polygon(make_valid(shape(data)), relation_id)
+
+
+def validate_polygon(polygon, relation_id):
+    if polygon.geom_type not in ("Polygon", "MultiPolygon") or polygon.is_empty or not polygon.is_valid:
         raise ValueError(f"Контур OSM {relation_id} не образует полигон.")
 
     parts = polygon.geoms if polygon.geom_type == "MultiPolygon" else [polygon]
     if any(part.bounds[2] - part.bounds[0] > 180 for part in parts):
         raise ValueError(f"Контур OSM {relation_id} пересекает 180-й меридиан и требует ручной проверки.")
+    return polygon
+
+
+def load_current_polygon(relation_id):
+    print(f"Пересобираю контур {relation_id} напрямую из линий OpenStreetMap", flush=True)
+    elements = json.loads(download(f"{OSM_API}/relation/{relation_id}/full.json"))["elements"]
+    relations = {str(item["id"]): item for item in elements if item["type"] == "relation"}
+    members = [
+        item for item in relations[relation_id]["members"] if item["role"] in ("outer", "inner")
+    ]
+    if not any(item["role"] == "outer" for item in members) or any(
+        item["type"] != "way" for item in members
+    ):
+        raise ValueError(f"Не удалось выделить линии внешней и внутренней границы OSM {relation_id}.")
+
+    nodes = {
+        item["id"]: (item["lon"], item["lat"]) for item in elements if item["type"] == "node"
+    }
+    ways = {item["id"]: item["nodes"] for item in elements if item["type"] == "way"}
+    linework = union_all([
+        LineString([nodes[node_id] for node_id in ways[item["ref"]]]) for item in members
+    ])
+    polygon = validate_polygon(build_area(linework), relation_id)
+    if not polygon.boundary.equals(linework):
+        raise ValueError(f"Линии границы OSM {relation_id} не образуют замкнутые кольца.")
     return polygon
 
 
@@ -116,7 +146,18 @@ def build_districts(args):
 
     region_shape = load_polygon(args.osm_id)
     if not coverage_is_valid(shapes):
-        raise ValueError("Границы районов перекрываются или расходятся. Проверь список отношений OSM.")
+        # The polygon service can return snapshots from different revisions of adjacent boundaries.
+        shapes = [
+            polygon if edge.is_empty else load_current_polygon(relation_id)
+            for relation_id, polygon, edge in zip(ids, shapes, coverage_invalid_edges(shapes), strict=True)
+        ]
+        if not coverage_is_valid(shapes):
+            conflicts = ", ".join(
+                f"{name} ({relation_id})"
+                for name, relation_id, edge in zip(names, ids, coverage_invalid_edges(shapes), strict=True)
+                if not edge.is_empty
+            )
+            raise ValueError(f"После загрузки свежих линий OpenStreetMap границы всё ещё не сходятся: {conflicts}.")
 
     district_union = union_all(shapes)
     outside = district_union.difference(region_shape).area / region_shape.area

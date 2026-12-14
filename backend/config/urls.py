@@ -3,9 +3,10 @@ import json
 from django.conf import settings
 from django.contrib import admin
 from django.http import JsonResponse
-from django.urls import path
+from django.urls import include, path
 from django.views.decorators.http import require_GET
 
+from training.models import LocalMapData
 from training.views import results
 
 from . import account_views
@@ -89,64 +90,6 @@ LOCAL_MAP_REGIONS = {
         "bounds": [[28.41579, 70.15297], [42.50570, 65.69181]],
         "populationSources": city_population_sources("murmansk"),
     },
-    "ru-pri": {
-            "name": "Приморский край",
-            "bounds": [[130.39450, 48.46524], [139.30939, 42.12271]],
-            "populationSources": city_population_sources("primorskijkraj"),
-        },
-    "ru-amu": {
-            "name": "Амурская область",
-            "bounds": [[119.65615, 57.06051], [134.92091, 48.85310]],
-            "populationSources": city_population_sources("amur"),
-        },
-    "ru-bel": {
-                "name": "Белгородская область",
-                "bounds": [[35.32576, 51.43029], [39.28077, 49.79688]],
-                "populationSources": city_population_sources("belgorod"),
-            },
-    "ru-bry": {
-                "name": "Брянская область",
-                "bounds": [[31.24257, 54.03403], [35.32513, 51.84379]],
-                "populationSources": city_population_sources("bransk"),
-            },
-    "ru-vgg": {
-                "name": "Волгоградская область",
-                "bounds": [[41.16810, 51.24761], [47.43170, 47.44377]],
-                "populationSources": city_population_sources("volgograd"),
-            },
-    "ru-ast": {
-                "name": "Астраханская область",
-                "bounds": [[44.96098, 48.86357], [49.88612, 45.00827]],
-                "populationSources": city_population_sources("astrachan"),
-            },
-    "ru-alt": {
-                "name": "Алтайский край",
-                "bounds": [[77.88914, 54.45333], [87.17116, 50.63999]],
-                "populationSources": city_population_sources("altaskijkraj"),
-            },
-    "ru-vor": {
-                "name": "Воронежская область",
-                "bounds": [[38.13775, 52.10305], [42.94734, 49.55813]],
-                "populationSources": city_population_sources("voronez"),
-                },
-    "ru-yev": {
-                "name": "Еврейская автономная область",
-                "bounds": [[130.52153, 49.49401], [134.99235, 47.65652]],
-                "populationSources": city_population_sources("jevrejskijavtonomnyjoblast"),
-                },
-    "ru-zab": {
-                "name": "Забайкальский край",
-                "bounds": [[107.73421, 58.43906], [122.14612, 49.15503]],
-                "populationSources": city_population_sources("zabajkalskijkraj"),
-                },
-    "ru-irk": {
-                "name": "Иркутская область",
-                "bounds": [[95.64718, 64.32173], [119.13867, 51.12989]],
-                "populationSources": city_population_sources("irkutsk"),
-                },
-    
-
-    
 }
 
 
@@ -158,7 +101,7 @@ def read_map_data(filename):
 
 
 @require_GET
-def local_map(request, region_id):
+def local_map(request, region_id, *, name):
     region = LOCAL_MAP_REGIONS.get(region_id)
     if region is None:
         return JsonResponse(
@@ -167,11 +110,17 @@ def local_map(request, region_id):
             json_dumps_params={"ensure_ascii": False},
         )
 
-    settlements = sorted(
-        read_map_data(f"{region_id}-settlements.json"),
-        key=lambda settlement: settlement["population"],
-        reverse=True,
-    )
+    stored_map = LocalMapData.objects.filter(pk=region_id).first()
+    if stored_map is None:
+        boundary = read_map_data(f"{region_id}-boundary.geojson")
+        districts = read_map_data(f"{region_id}-districts.geojson")
+        settlements = read_map_data(f"{region_id}-settlements.json")
+    else:
+        boundary = stored_map.boundary
+        districts = stored_map.districts
+        settlements = stored_map.settlements
+
+    settlements = sorted(settlements, key=lambda settlement: settlement["population"], reverse=True)
     minimum_population = region.get("minSettlementPopulation")
 
     if minimum_population is None:
@@ -185,9 +134,9 @@ def local_map(request, region_id):
 
     return JsonResponse(
         {
-            "region": {"id": region_id, **region},
-            "boundary": read_map_data(f"{region_id}-boundary.geojson"),
-            "districts": read_map_data(f"{region_id}-districts.geojson")["features"],
+            "region": {"id": region_id, **region, "name": name},
+            "boundary": boundary,
+            "districts": districts["features"],
             "settlements": settlements,
         },
         json_dumps_params={"ensure_ascii": False},
@@ -201,5 +150,8 @@ urlpatterns = [
     path("api/auth/login/", account_views.login, name="auth-login"),
     path("api/auth/logout/", account_views.logout, name="auth-logout"),
     path("api/training/results/", results, {"regions": LOCAL_MAP_REGIONS}, name="training-results"),
-    path("api/regions/<slug:region_id>/local-map/", local_map, name="region-local-map"),
+    path("api/regions/", include("training.catalog_urls"), {
+        "legacy_regions": LOCAL_MAP_REGIONS,
+        "legacy_local_map": local_map,
+    }),
 ]

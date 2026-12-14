@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useCatalogSession } from '../hooks/useCatalogSession';
 import { useRegions } from '../hooks/useRegions';
 import './RegionsCatalog.css';
 
 export default function RegionsPage() {
   const [search, setSearch] = useState('');
   const { regions, status, retry } = useRegions();
+  const { session } = useCatalogSession();
   const query = search.trim().toLocaleLowerCase('ru');
   const filteredRegions = regions.filter((region) =>
     region.name.toLocaleLowerCase('ru').includes(query),
@@ -16,6 +18,11 @@ export default function RegionsPage() {
       <div className="page-heading">
         <h1>Каталог регионов</h1>
         <p>Чтобы сыграть по районам или городам, выбери регион и нажми «Открыть карту региона» в его карточке, если карта доступна.</p>
+        {session?.permissions?.addRegion && (
+          <Link className="button button-primary" to="/regions/manage/add">
+            Добавить регион
+          </Link>
+        )}
       </div>
       {status === 'loading' && (
         <p className="notice" role="status">Загружаем регионы…</p>

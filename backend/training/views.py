@@ -6,16 +6,15 @@ from django.http import JsonResponse
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods
 
-from .models import TrainingResult
+from .models import LocalMapData, Region, TrainingResult
 
 
-def result_data(result, regions):
-    region = regions.get(result.region_id)
+def result_data(result, region_names):
     return {
         "id": result.pk,
         "mode": result.mode,
         "modeLabel": result.get_mode_display(),
-        "regionName": region["name"] if region else result.region_id or "Россия",
+        "regionName": region_names.get(result.region_id) or result.region_id or "Россия",
         "total": result.total,
         "firstTryCount": result.first_try_count,
         "finishedAt": result.finished_at,
@@ -29,8 +28,11 @@ def results(request, regions):
         return JsonResponse({"error": "Войди, чтобы сохранять и смотреть результаты."}, status=401)
 
     if request.method == "GET":
-        history = TrainingResult.objects.filter(user=request.user)[:20]
-        return JsonResponse({"results": [result_data(result, regions) for result in history]})
+        history = list(TrainingResult.objects.filter(user=request.user)[:20])
+        ids = {result.region_id for result in history if result.region_id}
+        names = {region_id: regions[region_id]["name"] for region_id in ids if region_id in regions}
+        names.update(Region.objects.filter(pk__in=ids).values_list("pk", "name"))
+        return JsonResponse({"results": [result_data(result, names) for result in history]})
 
     try:
         body = json.loads(request.body)
@@ -54,7 +56,12 @@ def results(request, regions):
     ):
         return JsonResponse({"error": "Проверь формат полей результата."}, status=400)
 
-    if fields["region_id"] and fields["region_id"] not in regions:
+    region_id = fields["region_id"]
+    if (
+        region_id
+        and region_id not in regions
+        and not LocalMapData.objects.exclude(metadata={}).filter(pk=region_id).exists()
+    ):
         return JsonResponse({"error": "Карта выбранного региона недоступна."}, status=400)
 
     candidate = TrainingResult(user=request.user, **fields)
@@ -71,4 +78,7 @@ def results(request, regions):
     if not created and any(getattr(result, name) != value for name, value in fields.items()):
         return JsonResponse({"error": "Этот раунд уже сохранён с другим результатом."}, status=409)
 
-    return JsonResponse({"result": result_data(result, regions)}, status=201 if created else 200)
+    names = dict(Region.objects.filter(pk=region_id).values_list("pk", "name"))
+    if region_id in regions:
+        names.setdefault(region_id, regions[region_id]["name"])
+    return JsonResponse({"result": result_data(result, names)}, status=201 if created else 200)

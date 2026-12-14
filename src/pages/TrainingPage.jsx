@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import RegionMap from '../components/RegionMap.jsx'
-import regionAssociations from '../data/region-associations.json'
 import trainingMap from '../data/training-map.json'
 import { useRegions } from '../hooks/useRegions.js'
 
@@ -25,7 +24,7 @@ function shuffleRegions(regions) {
 
 export default function TrainingPage() {
   const { mode } = useParams()
-  const { regions, status } = useRegions()
+  const { regions, status } = useRegions({ includeAssociations: true })
   const isKnownMode = modes.includes(mode)
 
   const roundRegions = regions.filter((region) =>
@@ -71,7 +70,7 @@ function TrainingRound({ mode, regions }) {
   const [hintedCount, setHintedCount] = useState(0)
 
   const region = questions[questionIndex]
-  const association = regionAssociations[region.id]?.[mode]
+  const association = region.associations?.[mode]
   const solved = selectedId === region.id
   const isLastQuestion = questionIndex === questions.length - 1
   const roundStarted = questionIndex > 0 || selectedId !== null

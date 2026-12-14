@@ -1,0 +1,56 @@
+.region-editor .account-form small {
+  font-weight: 400;
+}
+
+.region-editor .account-form .region-editor-checkbox,
+.region-editor-actions {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+}
+
+.region-editor .region-editor-checkbox input {
+  width: auto;
+  flex-shrink: 0;
+}
+
+.region-editor-actions {
+  flex-wrap: wrap;
+}
+
+.region-editor .region-editor-associations {
+  margin-top: .5rem;
+}
+
+.region-editor-associations legend {
+  margin-bottom: .7rem;
+  padding: 0;
+  font-weight: 700;
+}
+
+.region-editor-association {
+  display: grid;
+  gap: .4rem;
+}
+
+.region-editor-associations textarea {
+  width: 100%;
+  min-width: 0;
+  padding: .68rem .85rem;
+  border: 1px solid #bdcec0;
+  border-radius: .5rem;
+  background: var(--white);
+  color: inherit;
+  font: inherit;
+  font-weight: 400;
+  resize: vertical;
+}
+
+.region-editor-delete {
+  background: #983b2d;
+  color: var(--white);
+}
+
+.region-editor-delete:hover {
+  background: #7d3025;
+}

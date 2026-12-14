@@ -33,4 +33,15 @@
 
 .region-detail-associations p {
   margin: 0;
+  white-space: pre-line;
 }
+.region-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 .65rem;
+}
+
+.region-detail-actions .region-delete-link {
+  color: #983b2d;
+}
+

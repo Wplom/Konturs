@@ -13,18 +13,21 @@ class TrainingMode(models.TextChoices):
 class TrainingResult(models.Model):
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,
+        verbose_name="пользователь",
         on_delete=models.CASCADE,
         related_name="training_results",
     )
-    mode = models.CharField(max_length=12, choices=TrainingMode.choices)
-    region_id = models.SlugField(max_length=50, blank=True, default="")
-    total = models.PositiveSmallIntegerField()
-    first_try_count = models.PositiveSmallIntegerField()
-    finished_at = models.DateTimeField(auto_now_add=True)
-    submission_id = models.UUIDField(null=True, blank=True, editable=False)
+    mode = models.CharField("режим тренировки", max_length=12, choices=TrainingMode.choices)
+    region_id = models.SlugField("код региона", max_length=50, blank=True, default="")
+    total = models.PositiveSmallIntegerField("всего вопросов")
+    first_try_count = models.PositiveSmallIntegerField("верных ответов с первой попытки")
+    finished_at = models.DateTimeField("время завершения", auto_now_add=True)
+    submission_id = models.UUIDField("идентификатор попытки", null=True, blank=True, editable=False)
 
     class Meta:
         ordering = ["-finished_at", "-pk"]
+        verbose_name = "результат тренировки"
+        verbose_name_plural = "результаты тренировок"
         constraints = [
             models.UniqueConstraint(
                 fields=["user", "submission_id"],
@@ -54,3 +57,51 @@ class TrainingResult(models.Model):
                 name="training_result_valid_region_scope",
             ),
         ]
+
+    def __str__(self):
+        return f"Результат тренировки №{self.pk}"
+
+
+class LocalMapData(models.Model):
+    region_id = models.SlugField(max_length=50, primary_key=True)
+    boundary = models.JSONField()
+    districts = models.JSONField()
+    settlements = models.JSONField()
+    metadata = models.JSONField(default=dict, blank=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = "локальная карта"
+        verbose_name_plural = "локальные карты"
+
+
+class Region(models.Model):
+    id = models.SlugField("код региона", max_length=50, primary_key=True)
+    name = models.CharField("название", max_length=150)
+    capital = models.CharField("административный центр", max_length=150)
+    flag = models.CharField("путь к файлу флага", max_length=255, blank=True)
+    flag_source = models.URLField("источник изображения флага", max_length=500, blank=True)
+
+    class Meta:
+        ordering = ["name", "id"]
+        verbose_name = "регион"
+        verbose_name_plural = "регионы"
+
+    def __str__(self):
+        return self.name
+
+
+class RegionAssociations(models.Model):
+    region = models.OneToOneField(
+        Region, verbose_name="регион", on_delete=models.CASCADE, related_name="associations"
+    )
+    contour = models.TextField("ассоциация по контуру", blank=True)
+    flag = models.TextField("ассоциация по флагу", blank=True)
+    capital = models.TextField("ассоциация по административному центру", blank=True)
+
+    class Meta:
+        verbose_name = "ассоциации региона"
+        verbose_name_plural = "ассоциации региона"
+
+    def __str__(self):
+        return self._meta.verbose_name

@@ -1,0 +1,13 @@
+{% extends "admin/change_form.html" %}
+{% load admin_urls %}
+
+{% block object-tools-items %}
+  {% if can_import_local_map %}
+    <li>
+      <a href="{% url 'admin:training_region_import_local_map' original.pk|admin_urlquote %}">
+        Импорт локальной карты
+      </a>
+    </li>
+  {% endif %}
+  {{ block.super }}
+{% endblock %}

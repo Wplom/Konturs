@@ -1,13 +1,13 @@
 import { Link, useParams } from 'react-router-dom'
-import regionAssociations from '../data/region-associations.json'
+import { useCatalogSession } from '../hooks/useCatalogSession.js'
 import { useRegions } from '../hooks/useRegions.js'
-import { hasLocalMap } from '../utils/localMapRegions.js'
 import NotFoundPage from './NotFoundPage.jsx'
 import './RegionPage.css'
 
 export default function RegionPage() {
   const { regionId } = useParams()
-  const { regions, status, retry } = useRegions()
+  const { regions, status, retry } = useRegions({ regionId })
+  const { session } = useCatalogSession()
 
   if (status === 'loading') {
     return <p className="region-notice" role="status">Загружаем регионы…</p>
@@ -28,7 +28,11 @@ export default function RegionPage() {
 
   if (!region) return <NotFoundPage />
 
-  const associations = regionAssociations[region.id]
+  const associations = [
+    ['Контур', region.associations?.name],
+    ['Флаг', region.associations?.flag],
+    ['Административный центр', region.associations?.capital],
+  ].filter(([, text]) => text)
 
   return (
     <article>
@@ -37,11 +41,28 @@ export default function RegionPage() {
       <div className="page-heading">
         <h1>{region.name}</h1>
 
-        {hasLocalMap(region.id) && (
-          <Link className="button button-secondary" to={`/regions/${region.id}/map`}>
-            Открыть карту региона
-          </Link>
-        )}
+        <div className="region-detail-actions">
+          {region.hasLocalMap && (
+            <Link className="button button-secondary" to={`/regions/${region.id}/map`}>
+              Открыть карту региона
+            </Link>
+          )}
+          {!region.hasLocalMap && session?.permissions?.importLocalMap && (
+            <Link className="button button-secondary" to={`/regions/${region.id}/map/import`}>
+              Добавить карту городов и районов
+            </Link>
+          )}
+          {session?.permissions?.changeRegion && (
+            <Link className="button button-secondary" to={`/regions/${region.id}/edit`}>
+              Изменить регион
+            </Link>
+          )}
+          {session?.permissions?.deleteRegion && (
+            <Link className="button button-secondary region-delete-link" to={`/regions/${region.id}/delete`}>
+              Удалить регион
+            </Link>
+          )}
+        </div>
       </div>
 
       <section>
@@ -69,18 +90,15 @@ export default function RegionPage() {
         </dl>
       </section>
 
-      {associations && (
+      {associations.length > 0 && (
         <section className="region-detail-associations">
           <h2>Ассоциации</h2>
-
-          <h3>Контур</h3>
-          <p>{associations.name}</p>
-
-          <h3>Флаг</h3>
-          <p>{associations.flag}</p>
-
-          <h3>Административный центр</h3>
-          <p>{associations.capital}</p>
+          {associations.map(([label, text]) => (
+            <div key={label}>
+              <h3>{label}</h3>
+              <p>{text}</p>
+            </div>
+          ))}
         </section>
       )}
     </article>
