@@ -15,6 +15,7 @@ if os.getenv("KONTURY_SERVE_FRONTEND") == "1":
 
 render_hostname = os.getenv("RENDER_EXTERNAL_HOSTNAME")
 if render_hostname:
+    SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
     ALLOWED_HOSTS.append(render_hostname)
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
     SESSION_COOKIE_SECURE = True
