@@ -76,9 +76,16 @@ export default function AccountPage() {
 
       {session?.user && (
         <>
-          <div className="content-card account-card">
-            <p>Имя пользователя — <strong>{session.user.username}</strong></p>
-            {actionError && <p className="account-error" role="alert">{actionError}</p>}
+          <div className="account-profile">
+            <div className="account-profile-identity">
+              <span className="account-profile-avatar" aria-hidden="true">
+                {Array.from(session.user.username)[0]?.toUpperCase()}
+              </span>
+              <div className="account-profile-details">
+                <p>Имя пользователя</p>
+                <h2>{session.user.username}</h2>
+              </div>
+            </div>
             <button
               className="button button-secondary"
               type="button"
@@ -87,6 +94,7 @@ export default function AccountPage() {
             >
               {submitting ? 'Выходим…' : 'Выйти'}
             </button>
+            {actionError && <p className="account-error" role="alert">{actionError}</p>}
           </div>
           <TrainingHistory key={session.user.id} />
         </>

@@ -22,6 +22,67 @@
   margin-top: 1rem;
 }
 
+.account-profile {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.25rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--border, #dbe4d8);
+  border-radius: .85rem;
+  background: #eaf3e9;
+}
+
+.account-profile-identity {
+  display: flex;
+  align-items: center;
+  gap: .9rem;
+}
+
+.account-profile-avatar {
+  display: grid;
+  flex: 0 0 3.25rem;
+  height: 3.25rem;
+  place-items: center;
+  border-radius: .7rem;
+  background: var(--green, #205b3e);
+  color: var(--white, #fff);
+  font-size: 1.45rem;
+  font-weight: 750;
+}
+
+.account-profile-details {
+  min-width: 0;
+}
+
+.account-profile-details p {
+  margin: 0 0 .2rem;
+  color: var(--muted, #53655a);
+  font-size: .9rem;
+}
+
+.account-profile-details h2 {
+  margin: 0;
+  font-size: clamp(1.35rem, 4vw, 1.8rem);
+  overflow-wrap: anywhere;
+}
+
+.account-profile > .account-error {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+@media (max-width: 38rem) {
+  .account-profile {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .account-profile > .button {
+    justify-self: start;
+  }
+}
+
 .account-options {
   display: flex;
   flex-wrap: wrap;

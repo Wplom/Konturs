@@ -13,7 +13,7 @@ export function CustomTestsListPage() {
   const { data, status, retry } = useCustomTests()
 
   return (
-    <section className="custom-tests">
+    <section className="custom-tests custom-tests-list-page">
       <div className="page-heading">
         <h1>Тесты по регионам</h1>
         {data?.canCreate && <Link className="button button-primary" to="/tests/new">Создать тест</Link>}
@@ -38,17 +38,27 @@ export function CustomTestsListPage() {
 }
 
 function TestList({ tests, emptyText }) {
-  if (!tests.length) return <p>{emptyText}</p>
+  if (!tests.length) return <p className="custom-test-empty">{emptyText}</p>
 
   return (
     <ul className="custom-test-list">
       {tests.map((test) => (
-        <li key={test.id} className="content-card">
-          <h3><Link to={`/tests/${test.id}`}>{test.title}</Link></h3>
-          <p>{customTestModeLabels[test.mode]} · Регионов — {test.regionCount}</p>
-          {test.isOwner
-            ? <p>{test.isPublic ? 'Опубликован' : 'Личный'}</p>
-            : <p>Автор — {test.author}</p>}
+        <li key={test.id}>
+          <Link className="custom-test-card" to={`/tests/${test.id}`} aria-labelledby={`test-title-${test.id}`}>
+            <div className="custom-test-card-meta">
+              <span className="custom-test-mode">{customTestModeLabels[test.mode]}</span>
+              <span>Регионов — {test.regionCount}</span>
+            </div>
+            <h3 id={`test-title-${test.id}`}>{test.title}</h3>
+            <div className="custom-test-card-footer">
+              <span>
+                {test.isOwner
+                  ? (test.isPublic ? 'Опубликован' : 'Личный')
+                  : `Автор — ${test.author}`}
+              </span>
+              <span className="custom-test-card-arrow" aria-hidden="true">→</span>
+            </div>
+          </Link>
         </li>
       ))}
     </ul>

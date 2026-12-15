@@ -2,6 +2,23 @@
   max-width: 44rem;
 }
 
+.custom-tests-list-page {
+  max-width: 64rem;
+}
+
+.custom-tests-list-page > .page-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.custom-tests-list-page > .page-heading h1 {
+  margin: 0;
+}
+
 .custom-tests > section + section,
 .custom-test-stage {
   margin-top: 1.5rem;
@@ -14,13 +31,85 @@
 
 .custom-test-list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
+  margin: .85rem 0 0;
   padding: 0;
   list-style: none;
 }
 
-.custom-test-list h3,
+.custom-test-card {
+  display: flex;
+  flex-direction: column;
+  gap: .7rem;
+  height: 100%;
+  padding: 1.2rem;
+  border: 1px solid var(--border, #dbe4d8);
+  border-radius: .85rem;
+  background: var(--white, #fff);
+  color: inherit;
+  text-decoration: none;
+}
+
+.custom-test-card:hover {
+  border-color: #83a891;
+  background: #f3f9f2;
+}
+
+.custom-test-card h3 {
+  margin: 0;
+  color: var(--green, #205b3e);
+  font-size: 1.2rem;
+  line-height: 1.3;
+}
+
+.custom-test-card-meta,
+.custom-test-card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35rem .7rem;
+  color: var(--muted, #53655a);
+  font-size: .88rem;
+}
+
+.custom-test-mode {
+  padding: .2rem .55rem;
+  border-radius: .4rem;
+  background: #e9f3e8;
+  color: var(--green, #205b3e);
+  font-weight: 650;
+}
+
+.custom-test-card-footer {
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: .65rem;
+  border-top: 1px solid var(--border, #dbe4d8);
+  overflow-wrap: anywhere;
+}
+
+.custom-test-card-arrow {
+  margin-inline-start: auto;
+  color: var(--green, #205b3e);
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.custom-test-empty {
+  margin: .85rem 0 0;
+  padding: .8rem 1rem;
+  border: 1px dashed #bdcec0;
+  border-radius: .65rem;
+  color: var(--muted, #53655a);
+}
+
+@media (max-width: 38rem) {
+  .custom-test-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .custom-test-order {
   margin: 0;
 }
