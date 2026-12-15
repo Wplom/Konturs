@@ -15,7 +15,7 @@ jobs:
     steps:
       - name: Получить код
         uses: actions/checkout@v6
-              - name: Подготовить Node.js
+      - name: Подготовить Node.js
         uses: actions/setup-node@v6
         with:
           node-version: '22'
