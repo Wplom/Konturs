@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Получить код
+        uses: actions/checkout@v6
+
+      - name: Подготовить настройки для проверки
+        run: |
+          mkdir -p docker/data
+          {
+            printf 'KONTURY_DB_PASSWORD=%s\n' "$(openssl rand -hex 24)"
+            printf 'KONTURY_DJANGO_SECRET_KEY=%s\n' "$(openssl rand -hex 32)"
+            printf 'KONTURY_PORT=18080\n'
+          } > docker/settings.env
+
+      - name: Собрать и запустить приложение
+        run: docker compose --env-file docker/settings.env up --build --wait --wait-timeout 120
+
+      - name: Проверить Django и запустить тесты
+        run: |
+          docker compose --env-file docker/settings.env exec -T backend python manage.py check
+          docker compose --env-file docker/settings.env exec -T backend python manage.py test
+
+      - name: Проверить сайт и каталог
+        run: |
+          curl --fail --silent --show-error --output /dev/null http://127.0.0.1:18080/
+          python3 - <<'PY'
+          import json
+          from urllib.request import urlopen
+
+          with urlopen("http://127.0.0.1:18080/api/regions/?include=associations", timeout=10) as response:
+              regions = json.load(response)
+
+          if not regions or not any(region.get("associations") for region in regions):
+              raise SystemExit("Каталог пуст или ассоциации не загрузились")
+
+          print(f"В каталоге {len(regions)} регионов")
+          PY
+
+      - name: Показать журналы при ошибке
+        if: failure()
+        run: docker compose --env-file docker/settings.env logs --no-color --tail=80
