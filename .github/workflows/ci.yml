@@ -15,6 +15,26 @@ jobs:
     steps:
       - name: Получить код
         uses: actions/checkout@v6
+              - name: Подготовить Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Проверить JavaScript
+        run: |
+          npm ci
+          npm run lint
+
+      - name: Подготовить Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Проверить Python
+        run: |
+          python -m pip install ruff==0.15.7
+          python -m ruff check backend scripts docker
 
       - name: Подготовить настройки для проверки
         run: |

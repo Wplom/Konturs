@@ -1,0 +1,4 @@
+target-version = "py312"
+
+[lint.per-file-ignores]
+"docker/django_settings.py" = ["F403", "F405"]
