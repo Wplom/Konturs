@@ -37,3 +37,11 @@ FROM nginx:stable-alpine AS frontend
 
 COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --chown=nginx:nginx --from=frontend-build /app/dist/ /usr/share/nginx/html/
+FROM backend AS render
+
+ENV KONTURY_SERVE_FRONTEND=1
+
+COPY --chown=10001:10001 --from=frontend-build /app/dist/ /app/frontend/
+COPY --chown=10001:10001 docker/render_urls.py ./config/render_urls.py
+
+CMD ["sh", "-c", "python -m config.docker_bootstrap && exec gunicorn config.wsgi:application --bind 0.0.0.0:${PORT:-8000} --workers 1 --threads 2 --timeout 300"]

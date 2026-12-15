@@ -12,6 +12,7 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 
 import os
 from pathlib import Path
+from psycopg.conninfo import conninfo_to_dict
 
 from dotenv import load_dotenv
 
@@ -77,16 +78,32 @@ WSGI_APPLICATION = 'config.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.postgresql',
-        'NAME': os.getenv('KONTURY_DB_NAME', 'kontury_db'),
-        'USER': os.getenv('KONTURY_DB_USER', 'kontury'),
-        'PASSWORD': os.environ['KONTURY_DB_PASSWORD'],
-        'HOST': os.getenv('KONTURY_DB_HOST', '127.0.0.1'),
-        'PORT': os.getenv('KONTURY_DB_PORT', '5432'),
+database_url = os.getenv("KONTURY_DATABASE_URL")
+
+if database_url:
+    db = conninfo_to_dict(database_url)
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.postgresql",
+            "NAME": db.pop("dbname"),
+            "USER": db.pop("user"),
+            "PASSWORD": db.pop("password"),
+            "HOST": db.pop("host"),
+            "PORT": db.pop("port", "5432"),
+            "OPTIONS": db,
+        }
     }
-}
+else:
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.postgresql",
+            "NAME": os.getenv("KONTURY_DB_NAME", "kontury_db"),
+            "USER": os.getenv("KONTURY_DB_USER", "kontury"),
+            "PASSWORD": os.environ["KONTURY_DB_PASSWORD"],
+            "HOST": os.getenv("KONTURY_DB_HOST", "127.0.0.1"),
+            "PORT": os.getenv("KONTURY_DB_PORT", "5432"),
+        }
+    }
 
 
 # Password validation
