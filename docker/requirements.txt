@@ -1,0 +1,7 @@
+Django==5.2.20
+beautifulsoup4==4.15.0
+gunicorn==23.0.0
+psycopg[binary]==3.3.10
+python-dotenv==1.2.4
+shapely==2.2.0
+whitenoise==6.11.0

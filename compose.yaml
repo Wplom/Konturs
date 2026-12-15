@@ -1,0 +1,58 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: kontury_db
+      POSTGRES_USER: kontury
+      POSTGRES_PASSWORD: ${KONTURY_DB_PASSWORD:?Set a database password}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U kontury -d kontury_db"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
+  backend:
+    build:
+      context: .
+      target: backend
+    environment:
+      KONTURY_DJANGO_SECRET_KEY: ${KONTURY_DJANGO_SECRET_KEY:?Set a Django secret key}
+      KONTURY_DB_PASSWORD: ${KONTURY_DB_PASSWORD:?Set a database password}
+      KONTURY_DB_NAME: kontury_db
+      KONTURY_DB_USER: kontury
+      KONTURY_DB_HOST: db
+      KONTURY_DB_PORT: "5432"
+    volumes:
+      - ./docker/data:/restore:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import build_opener, ProxyHandler; build_opener(ProxyHandler({})).open('http://127.0.0.1:8000/api/regions/', timeout=3).close()"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+      start_period: 30s
+
+  frontend:
+    build:
+      context: .
+      target: frontend
+      args:
+        VITE_YMAPS_API_KEY: ${VITE_YMAPS_API_KEY:-}
+    ports:
+      - "127.0.0.1:${KONTURY_PORT:-8080}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+        restart: true
+    healthcheck:
+      test: ["CMD", "wget", "-Y", "off", "-q", "--spider", "http://127.0.0.1/"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  postgres_data:
