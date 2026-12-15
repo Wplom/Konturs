@@ -72,3 +72,16 @@ jobs:
       - name: Показать журналы при ошибке
         if: failure()
         run: docker compose --env-file docker/settings.env logs --no-color --tail=80
+  deploy:
+    needs: verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Запустить деплой на Render
+        env:
+          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: |
+          : "${RENDER_DEPLOY_HOOK_URL:?Добавь секрет RENDER_DEPLOY_HOOK_URL в GitHub}"
+          curl --fail --silent --show-error --max-time 30 --output /dev/null \
+            --get --data-urlencode "ref=$GITHUB_SHA" "$RENDER_DEPLOY_HOOK_URL"
